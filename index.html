@@ -9,19 +9,19 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f2f0e8;
-      --surface: #f8f7f1;
-      --ink: #20211f;
-      --muted: #65665f;
-      --line: #b8b8ae;
-      --accent: #262723;
-      --accent-ink: #f8f7f1;
-      --soft: #e7e5dc;
-      --chip: #eeece4;
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --ink: #000000;
+      --muted: #262626;
+      --line: #000000;
+      --accent: #000000;
+      --accent-ink: #ffffff;
+      --soft: #ffffff;
+      --chip: #ffffff;
       --shadow: none;
-      --radius: 2px;
+      --radius: 0px;
       --display: Georgia, "Times New Roman", serif;
-      --body: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --body: Georgia, "Times New Roman", serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -249,7 +249,7 @@
       themeButton.setAttribute("aria-pressed", String(isColor));
       themeButton.setAttribute("aria-label", isColor ? (language === "en" ? "Switch to E-Ink theme" : "Włącz motyw E-Ink") : (language === "en" ? "Switch to color theme" : "Włącz motyw kolorowy"));
       document.getElementById("theme-name").textContent = translations[language][isColor ? "themeColor" : "themeEink"];
-      document.querySelector('meta[name="theme-color"]').content = isColor ? "#edf4ef" : "#f2f0e8";
+      document.querySelector('meta[name="theme-color"]').content = isColor ? "#edf4ef" : "#ffffff";
       try { localStorage.setItem("nuflow-theme", next); } catch {}
     };
     themeButton.addEventListener("click", () => setTheme(body.dataset.theme === "color" ? "eink" : "color"));
