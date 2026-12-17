@@ -227,8 +227,10 @@
     const body = document.body;
     const themeButton = document.getElementById("theme-toggle");
     const languageButton = document.getElementById("language-toggle");
-    let language = "en";
-    const setLanguage = (next) => {
+    const systemLocale = navigator.languages?.[0] || navigator.language || "en";
+    const systemLanguage = systemLocale.toLowerCase().split(/[-_]/, 1)[0] === "pl" ? "pl" : "en";
+    let language = systemLanguage;
+    const setLanguage = (next, persist = true) => {
       language = next;
       document.documentElement.lang = next;
       document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -237,7 +239,9 @@
       });
       languageButton.setAttribute("aria-label", next === "en" ? "Switch language to Polish" : "Zmień język na angielski");
       languageButton.lang = next;
-      try { localStorage.setItem("nuflow-language", next); } catch {}
+      if (persist) {
+        try { localStorage.setItem("nuflow-language", next); } catch {}
+      }
     };
     const setTheme = (next) => {
       body.dataset.theme = next;
@@ -251,10 +255,11 @@
     themeButton.addEventListener("click", () => setTheme(body.dataset.theme === "color" ? "eink" : "color"));
     languageButton.addEventListener("click", () => setLanguage(language === "en" ? "pl" : "en"));
     document.getElementById("year").textContent = new Date().getFullYear();
+    setLanguage(language, false);
     try {
       const savedLanguage = localStorage.getItem("nuflow-language");
       const savedTheme = localStorage.getItem("nuflow-theme");
-      if (savedLanguage === "pl") setLanguage("pl");
+      if (savedLanguage === "pl" || savedLanguage === "en") setLanguage(savedLanguage, false);
       if (savedTheme === "color") setTheme("color");
     } catch {}
   </script>
