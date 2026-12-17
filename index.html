@@ -94,9 +94,8 @@
     .feature span { color: var(--muted); font-size: 11px; line-height: 1.45; }
     .project-aside { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 34px 25px; border-left: 1px solid var(--line); background: var(--soft); text-align: center; }
     .aside-top { align-self: stretch; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-    .app-icon { width: min(230px, 100%); aspect-ratio: 1; border-radius: calc(var(--radius) * .8); box-shadow: var(--shadow); }
-    .app-icon img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-    .icon-caption { margin: 18px 0 0; font-size: 12px; font-weight: 700; }
+    .app-icon { display: grid; place-items: center; width: min(230px, 100%); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: calc(var(--radius) * .8); box-shadow: var(--shadow); }
+    .app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
     .icon-subcaption { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 30px; padding-top: 19px; border-top: 1px solid var(--line); }
     .stat strong { display: block; font: 500 21px/1.1 var(--display); }
@@ -173,7 +172,6 @@
             <div class="aside-top"><span data-i18n="asideLabel">Project mark</span><span>NU—01</span></div>
             <div>
               <div class="app-icon"><img src="./assets/icon_lineart_squircle.png" alt="Nuflow app icon" width="512" height="512" loading="lazy"></div>
-              <p class="icon-caption" data-i18n="iconTitle">Line-Art Squircle</p>
               <p class="icon-subcaption" data-i18n="iconCaption">The Newfoundland, helping books breathe.</p>
             </div>
             <div class="stats">
@@ -210,7 +208,7 @@
         projectBody: "Nuflow is a native macOS desktop app for batch-optimizing EPUB books. It reshapes oversized images, clears away unnecessary baggage, and helps books flow naturally on e-readers—without ever changing your originals.",
         featureFormats: "Three image formats", featureFormatsBody: "Convert to WebP, JPEG, or PNG.", featureFlow: "Reader-friendly flow", featureFlowBody: "Clean reflow-breaking CSS and XHTML.",
         featureSafe: "Safe by design", featureSafeBody: "Preview results; keep source files untouched.", featureOpen: "Made to be open", featureOpenBody: "Free and open source under the MIT license.",
-        asideLabel: "Project mark", iconTitle: "Line-Art Squircle", iconCaption: "The Newfoundland, helping books breathe.", version: "Version", languages: "Languages", license: "License",
+        asideLabel: "Project mark", iconCaption: "The Newfoundland, helping books breathe.", version: "Version", languages: "Languages", license: "License",
         developerLabel: "02 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow is written in Rust with eframe/egui for macOS.",
         website: "Website ↗", contact: "Email ↗", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
       },
@@ -221,7 +219,7 @@
         projectBody: "Nuflow to natywna aplikacja na macOS do optymalizacji wielu książek EPUB naraz. Zmniejsza zbyt duże obrazy, usuwa zbędne elementy i poprawia układ książek na czytnikach — nie modyfikując oryginałów.",
         featureFormats: "Trzy formaty obrazów", featureFormatsBody: "Konwersja do WebP, JPEG lub PNG.", featureFlow: "Lepszy układ na czytnikach", featureFlowBody: "Porządkuje CSS i XHTML utrudniające zmianę układu.",
         featureSafe: "Bezpieczne działanie", featureSafeBody: "Podgląd wyników; pliki źródłowe pozostają nietknięte.", featureOpen: "Projekt otwarty dla każdego", featureOpenBody: "Darmowe oprogramowanie open source na licencji MIT.",
-        asideLabel: "Znak projektu", iconTitle: "Line-Art Squircle", iconCaption: "Nowofundland pomaga książkom złapać oddech.", version: "Wersja", languages: "Języki", license: "Licencja",
+        asideLabel: "Znak projektu", iconCaption: "Nowofundland pomaga książkom złapać oddech.", version: "Wersja", languages: "Języki", license: "Licencja",
         developerLabel: "02 / Twórca", developerBio: "Niezależny twórca, który buduje przydatne i dopracowane oprogramowanie. Nuflow powstał w Rust z użyciem eframe/egui dla macOS.",
         website: "Strona ↗", contact: "E-mail ↗", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
       }
