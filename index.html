@@ -69,7 +69,7 @@
     .toggle-dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); transition: transform .2s ease; }
     body[data-theme="color"] .toggle-dot { transform: translateX(14px); }
     .lang-control { min-width: 84px; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-    .hero { text-align: center; padding: 34px 0 64px; }
+    .hero { text-align: center; padding: 34px 0 20px; }
     .kicker { margin: 0 0 12px; color: var(--muted); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
     h1 { margin-bottom: 5px; font: 500 clamp(54px, 9vw, 92px)/.98 var(--display); letter-spacing: -.055em; }
@@ -80,7 +80,7 @@
     .button-link.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
     .button-link.secondary:hover { border-color: var(--accent); color: var(--accent); }
     .button-link svg { width: 16px; height: 16px; }
-    .downloads { width: 100%; max-width: 760px; margin: 18px auto 0; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
+    .downloads { width: 100%; max-width: 760px; margin: 0 auto; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
     .downloads-heading { margin: 0 0 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
     .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .download-link { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 60px; padding: 9px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; text-decoration: none; transition: .2s ease; }
@@ -90,23 +90,23 @@
     .section-label { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
     .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .project-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
-    .project-copy { display: flex; flex-direction: column; padding: clamp(24px, 5vw, 54px); }
+    .project-copy { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); }
     .project-copy h2 { margin: 0 0 15px; font: 500 clamp(29px, 4vw, 43px)/1.12 var(--display); letter-spacing: -.03em; }
     .project-copy > p { max-width: 620px; color: var(--muted); margin-bottom: 27px; }
     .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .feature { min-height: 76px; padding: 13px 14px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .65); background: var(--chip); }
     .feature strong { display: block; margin-bottom: 3px; font-size: 12px; }
     .feature span { color: var(--muted); font-size: 11px; line-height: 1.45; }
-    .project-copy .hero-links { margin-top: auto; padding-top: 22px; }
-    .project-aside { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 34px 25px; border-left: 1px solid var(--line); background: var(--soft); text-align: center; }
+    .project-copy .hero-links { padding-top: 22px; }
+    .project-aside { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 18px; padding: 28px 25px; border-left: 1px solid var(--line); background: var(--soft); text-align: center; }
     .aside-top { align-self: stretch; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
     .app-icon { display: grid; place-items: center; width: min(230px, 100%); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: calc(var(--radius) * .8); box-shadow: var(--shadow); }
     .app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
     .icon-subcaption { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 30px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 0; padding-top: 19px; border-top: 1px solid var(--line); }
     .stat strong { display: block; font: 500 21px/1.1 var(--display); }
     .stat span { color: var(--muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
-    .dev-section { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; margin: 62px 0 38px; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .dev-section { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; margin: 28px 0 38px; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
     .dev-section h2 { margin: 0 0 7px; font: 500 30px/1.1 var(--display); }
     .dev-section p { max-width: 620px; margin: 0; color: var(--muted); font-size: 12px; }
     .dev-name { color: var(--ink); font-weight: 700; }
@@ -114,11 +114,11 @@
     .footer { display: flex; justify-content: space-between; gap: 16px; padding: 17px 0 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
     @media (max-width: 760px) {
       .shell { width: min(100% - 32px, 560px); }
-      .hero { padding: 25px 0 44px; }
+      .hero { padding: 25px 0 18px; }
       .project-card { grid-template-columns: 1fr; }
       .project-aside { border-left: 0; border-top: 1px solid var(--line); }
       .app-icon { width: min(190px, 70%); }
-      .dev-section { grid-template-columns: 1fr; margin-top: 42px; }
+      .dev-section { grid-template-columns: 1fr; margin-top: 28px; }
       .dev-links { justify-content: flex-start; }
     }
     @media (max-width: 440px) {
