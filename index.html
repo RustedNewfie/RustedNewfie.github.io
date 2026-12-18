@@ -80,7 +80,7 @@
     .button-link.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
     .button-link.secondary:hover { border-color: var(--accent); color: var(--accent); }
     .button-link svg { width: 16px; height: 16px; }
-    .downloads { max-width: 760px; margin: 28px auto 0; padding: 18px; border: 1px solid var(--line); background: var(--surface); }
+    .downloads { width: 100%; max-width: 760px; margin: 18px auto 0; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
     .downloads-heading { margin: 0 0 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
     .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .download-link { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 60px; padding: 9px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; text-decoration: none; transition: .2s ease; }
@@ -90,13 +90,14 @@
     .section-label { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
     .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .project-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
-    .project-copy { padding: clamp(24px, 5vw, 54px); }
+    .project-copy { display: flex; flex-direction: column; padding: clamp(24px, 5vw, 54px); }
     .project-copy h2 { margin: 0 0 15px; font: 500 clamp(29px, 4vw, 43px)/1.12 var(--display); letter-spacing: -.03em; }
     .project-copy > p { max-width: 620px; color: var(--muted); margin-bottom: 27px; }
     .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .feature { min-height: 76px; padding: 13px 14px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .65); background: var(--chip); }
     .feature strong { display: block; margin-bottom: 3px; font-size: 12px; }
     .feature span { color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .project-copy .hero-links { margin-top: auto; padding-top: 22px; }
     .project-aside { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 34px 25px; border-left: 1px solid var(--line); background: var(--soft); text-align: center; }
     .aside-top { align-self: stretch; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
     .app-icon { display: grid; place-items: center; width: min(230px, 100%); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: calc(var(--radius) * .8); box-shadow: var(--shadow); }
@@ -150,28 +151,6 @@
         <p class="kicker" data-i18n="heroKicker">An independent open-source project</p>
         <h1 id="page-title">Nuflow</h1>
         <p class="tagline" data-i18n="tagline">A calmer way to make EPUBs lighter, cleaner, and ready for your next chapter.</p>
-        <div class="hero-links">
-          <a class="button-link" href="https://github.com/RustedNewfie/Nuflow" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-            <span data-i18n="viewProject">Explore the project</span>
-          </a>
-          <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow#readme" target="_blank" rel="noreferrer" data-i18n="readme">Read the README →</a>
-          <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="userGuide">User Guide →</a>
-        </div>
-        <div class="downloads" aria-labelledby="downloads-heading">
-          <h2 class="downloads-heading" id="downloads-heading" data-i18n="downloadsHeading">Download for macOS · v0.9.14</h2>
-          <div class="download-grid">
-            <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-apple-silicon.dmg" download>
-              <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
-            </a>
-            <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-intel.dmg" download>
-              <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
-            </a>
-            <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-universal.dmg" download>
-              <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
-            </a>
-          </div>
-        </div>
       </section>
 
       <section aria-labelledby="project-heading">
@@ -187,12 +166,34 @@
               <div class="feature"><strong data-i18n="featureSafe">Preview & validate</strong><span data-i18n="featureSafeBody">Review savings and checks before export.</span></div>
               <div class="feature"><strong data-i18n="featureOpen">Safe, non-destructive</strong><span data-i18n="featureOpenBody">Original books are never overwritten.</span></div>
             </div>
+            <div class="hero-links">
+              <a class="button-link" href="https://github.com/RustedNewfie/Nuflow" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                <span data-i18n="viewProject">Explore the project</span>
+              </a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow#readme" target="_blank" rel="noreferrer" data-i18n="readme">Read the README →</a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="userGuide">User Guide →</a>
+            </div>
           </div>
           <aside class="project-aside" aria-label="Nuflow project details">
             <div class="aside-top"><span data-i18n="asideLabel">Project mark</span><span>NU—01</span></div>
             <div>
               <div class="app-icon"><img src="./assets/icon_lineart_squircle.png" alt="Nuflow app icon" width="512" height="512" loading="lazy"></div>
               <p class="icon-subcaption" data-i18n="iconCaption">The Newfoundland, helping books breathe.</p>
+            </div>
+            <div class="downloads" aria-labelledby="downloads-heading">
+              <h2 class="downloads-heading" id="downloads-heading" data-i18n="downloadsHeading">Download for macOS · v0.9.14</h2>
+              <div class="download-grid">
+                <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-apple-silicon.dmg" download>
+                  <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
+                </a>
+                <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-intel.dmg" download>
+                  <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
+                </a>
+                <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-universal.dmg" download>
+                  <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
+                </a>
+              </div>
             </div>
             <div class="stats">
               <div class="stat"><strong>0.9.14</strong><span data-i18n="version">Version</span></div>
