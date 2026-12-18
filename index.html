@@ -82,6 +82,13 @@
     .button-link.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
     .button-link.secondary:hover { border-color: var(--accent); color: var(--accent); }
     .button-link svg { width: 16px; height: 16px; }
+    .downloads { max-width: 760px; margin: 28px auto 0; padding: 18px; border: 1px solid var(--line); background: var(--surface); }
+    .downloads-heading { margin: 0 0 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .download-link { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 60px; padding: 9px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; text-decoration: none; transition: .2s ease; }
+    .download-link:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
+    .download-link strong { font-size: 12px; }
+    .download-link span { font-size: 10px; opacity: .8; }
     .section-label { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
     .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .project-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
@@ -120,6 +127,7 @@
       .topbar { padding: 14px 0; }
       .control { min-height: 38px; padding: 0 10px; }
       .feature-grid { grid-template-columns: 1fr; }
+      .download-grid { grid-template-columns: 1fr; }
       .feature { min-height: auto; }
       .footer { flex-direction: column; gap: 5px; }
     }
@@ -153,6 +161,20 @@
           <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow#readme" target="_blank" rel="noreferrer" data-i18n="readme">Read the README →</a>
           <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="userGuide">User Guide →</a>
         </div>
+        <div class="downloads" aria-labelledby="downloads-heading">
+          <h2 class="downloads-heading" id="downloads-heading" data-i18n="downloadsHeading">Download for macOS · v0.9.14</h2>
+          <div class="download-grid">
+            <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-apple-silicon.dmg" download>
+              <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
+            </a>
+            <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-intel.dmg" download>
+              <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
+            </a>
+            <a class="download-link" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.9.14/Nuflow-0.9.14-universal.dmg" download>
+              <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="project-heading">
@@ -161,12 +183,12 @@
           <div class="project-copy">
             <p class="kicker" data-i18n="cardKicker">EPUB optimizer · macOS</p>
             <h2 id="project-heading" data-i18n="projectTitle">Keep the story.<br>Lose the weight.</h2>
-            <p data-i18n="projectBody">Nuflow is a native macOS desktop app for batch-optimizing EPUB books. It reshapes oversized images, clears away unnecessary baggage, and helps books flow naturally on e-readers—without ever changing your originals.</p>
+            <p data-i18n="projectBody">Nuflow is a native macOS app for batch-optimizing EPUBs: convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.</p>
             <div class="feature-grid">
               <div class="feature"><strong data-i18n="featureFormats">Three image formats</strong><span data-i18n="featureFormatsBody">Convert to WebP, JPEG, or PNG.</span></div>
-              <div class="feature"><strong data-i18n="featureFlow">Reader-friendly flow</strong><span data-i18n="featureFlowBody">Clean reflow-breaking CSS and XHTML.</span></div>
-              <div class="feature"><strong data-i18n="featureSafe">Safe by design</strong><span data-i18n="featureSafeBody">Preview results; keep source files untouched.</span></div>
-              <div class="feature"><strong data-i18n="featureOpen">Made to be open</strong><span data-i18n="featureOpenBody">Free and open source under the MIT license.</span></div>
+              <div class="feature"><strong data-i18n="featureFlow">Reader-ready cleanup</strong><span data-i18n="featureFlowBody">Clean fonts, XHTML, and reflow-breaking CSS.</span></div>
+              <div class="feature"><strong data-i18n="featureSafe">Preview & validate</strong><span data-i18n="featureSafeBody">Review savings and checks before export.</span></div>
+              <div class="feature"><strong data-i18n="featureOpen">Safe, non-destructive</strong><span data-i18n="featureOpenBody">Original books are never overwritten.</span></div>
             </div>
           </div>
           <aside class="project-aside" aria-label="Nuflow project details">
@@ -176,7 +198,7 @@
               <p class="icon-subcaption" data-i18n="iconCaption">The Newfoundland, helping books breathe.</p>
             </div>
             <div class="stats">
-              <div class="stat"><strong>0.9.12</strong><span data-i18n="version">Version</span></div>
+              <div class="stat"><strong>0.9.14</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
               <div class="stat"><strong>MIT</strong><span data-i18n="license">License</span></div>
             </div>
@@ -205,10 +227,11 @@
       en: {
         themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "An independent open-source project",
         tagline: "A calmer way to make EPUBs lighter, cleaner, and ready for your next chapter.", viewProject: "Explore the project", readme: "Read the README →", userGuide: "User Guide →",
+        downloadsHeading: "Download for macOS · v0.9.14", downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
         projectLabel: "01 / The project", cardKicker: "EPUB optimizer · macOS", projectTitle: "Keep the story.<br>Lose the weight.",
-        projectBody: "Nuflow is a native macOS desktop app for batch-optimizing EPUB books. It reshapes oversized images, clears away unnecessary baggage, and helps books flow naturally on e-readers—without ever changing your originals.",
-        featureFormats: "Three image formats", featureFormatsBody: "Convert to WebP, JPEG, or PNG.", featureFlow: "Reader-friendly flow", featureFlowBody: "Clean reflow-breaking CSS and XHTML.",
-        featureSafe: "Safe by design", featureSafeBody: "Preview results; keep source files untouched.", featureOpen: "Made to be open", featureOpenBody: "Free and open source under the MIT license.",
+        projectBody: "Nuflow is a native macOS app for batch-optimizing EPUBs: convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.",
+        featureFormats: "Three image formats", featureFormatsBody: "Convert to WebP, JPEG, or PNG.", featureFlow: "Reader-ready cleanup", featureFlowBody: "Clean fonts, XHTML, and reflow-breaking CSS.",
+        featureSafe: "Preview & validate", featureSafeBody: "Review savings and copy the compact conversion log.", featureOpen: "Made to be open", featureOpenBody: "Free and open source under the MIT license.",
         asideLabel: "Project mark", iconCaption: "The Newfoundland, helping books breathe.", version: "Version", languages: "Languages", license: "License",
         developerLabel: "02 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow is written in Rust with eframe/egui for macOS.",
         website: "Website →", contact: "Email →", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
@@ -216,10 +239,11 @@
       pl: {
         themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależny projekt open source",
         tagline: "Prosty sposób, by odchudzić i uporządkować EPUB-y przed kolejnym rozdziałem.", viewProject: "Poznaj projekt", readme: "Przeczytaj README →", userGuide: "Podręcznik użytkownika →",
+        downloadsHeading: "Pobierz na macOS · v0.9.14", downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
         projectLabel: "01 / Projekt", cardKicker: "Optymalizator EPUB · macOS", projectTitle: "Zachowaj historię.<br>Pozbądź się zbędnych megabajtów.",
-        projectBody: "Nuflow to natywna aplikacja na macOS do optymalizacji wielu książek EPUB naraz. Zmniejsza zbyt duże obrazy, usuwa zbędne elementy i poprawia układ książek na czytnikach — nie modyfikując oryginałów.",
-        featureFormats: "Trzy formaty obrazów", featureFormatsBody: "Konwersja do WebP, JPEG lub PNG.", featureFlow: "Lepszy układ na czytnikach", featureFlowBody: "Porządkuje CSS i XHTML utrudniające zmianę układu.",
-        featureSafe: "Bezpieczne działanie", featureSafeBody: "Podgląd wyników; pliki źródłowe pozostają nietknięte.", featureOpen: "Projekt otwarty dla każdego", featureOpenBody: "Darmowe oprogramowanie open source na licencji MIT.",
+        projectBody: "Nuflow to natywna aplikacja na macOS do optymalizacji EPUB-ów: konwertuje i zmniejsza obrazy, usuwa osadzone czcionki, porządkuje XHTML i CSS utrudniający zmianę układu, a następnie sprawdza wynik. Przed zapisem pokazuje oszczędności i statystyki; oryginały pozostają nietknięte.",
+        featureFormats: "Trzy formaty obrazów", featureFormatsBody: "Konwersja do WebP, JPEG lub PNG.", featureFlow: "Porządkowanie dla czytników", featureFlowBody: "Czyści czcionki, XHTML i CSS utrudniający zmianę układu.",
+        featureSafe: "Podgląd i walidacja", featureSafeBody: "Sprawdź oszczędności i skopiuj zwięzły raport konwersji.", featureOpen: "Projekt open source", featureOpenBody: "Darmowe oprogramowanie na licencji MIT.",
         asideLabel: "Znak projektu", iconCaption: "Nowofundland pomaga książkom złapać oddech.", version: "Wersja", languages: "Języki", license: "Licencja",
         developerLabel: "02 / Twórca", developerBio: "Niezależny twórca, który buduje przydatne i dopracowane oprogramowanie. Nuflow powstał w Rust z użyciem eframe/egui dla macOS.",
         website: "Strona →", contact: "E-mail →", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
