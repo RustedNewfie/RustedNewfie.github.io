@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Update the profile page's Nuflow version and installer links from GitHub Releases."""
 
-import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 from urllib.request import Request, urlopen
 
 
 REPOSITORY = "RustedNewfie/Nuflow"
-RELEASES_API = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
+LATEST_RELEASE_PAGE = f"https://github.com/{REPOSITORY}/releases/latest"
 PAGE = Path("index.html")
 ARCHITECTURES = ("apple-silicon", "intel", "universal")
 VERSION_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
@@ -95,16 +95,56 @@ def update_page(html, release):
     return updated
 
 
-def fetch_latest_release():
+def fetch_page(url):
     request = Request(
-        RELEASES_API,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "RustedNewfie-profile-release-sync",
-        },
+        url,
+        headers={"User-Agent": "RustedNewfie-profile-release-sync"},
     )
     with urlopen(request, timeout=30) as response:
-        return json.load(response)
+        content = response.read(2_000_001)
+    if len(content) > 2_000_000:
+        raise ValueError(f"GitHub response was unexpectedly large: {url}")
+    return unquote(content.decode("utf-8"))
+
+
+def fetch_latest_release():
+    latest_html = fetch_page(LATEST_RELEASE_PAGE)
+    tag_match = re.search(
+        rf'<meta property="og:url" content="/{re.escape(REPOSITORY)}'
+        r'/releases/tag/(v[^"]+)"',
+        latest_html,
+    )
+    if not tag_match:
+        raise ValueError("Could not identify the latest stable Nuflow release tag.")
+
+    tag = tag_match.group(1)
+    match = VERSION_RE.fullmatch(tag)
+    if not match:
+        raise ValueError(f"Latest release tag is not a stable semantic version: {tag}")
+    version = match.group("version")
+    assets_html = fetch_page(
+        f"https://github.com/{REPOSITORY}/releases/expanded_assets/{tag}"
+    )
+
+    assets = []
+    for architecture in ARCHITECTURES:
+        name = f"Nuflow-{version}-{architecture}.dmg"
+        path = f"/{REPOSITORY}/releases/download/{tag}/{name}"
+        if f'href="{path}"' not in assets_html:
+            raise ValueError(f"Latest release is missing installer asset {name}.")
+        assets.append(
+            {
+                "name": name,
+                "browser_download_url": f"https://github.com{path}",
+            }
+        )
+
+    return {
+        "tag_name": tag,
+        "draft": False,
+        "prerelease": False,
+        "assets": assets,
+    }
 
 
 def main():
