@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  page-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile site
+        uses: actions/checkout@v4
+
+      - name: Check page structure, i18n and download markers
+        run: python3 .github/scripts/check_page.py
+
+      - name: Test release synchronization
+        run: python3 .github/scripts/test_sync_releases.py

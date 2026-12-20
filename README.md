@@ -35,9 +35,11 @@ assets/
   nufolio-icon.png
 .github/
   scripts/
+    check_page.py
     sync-releases.py
     test_sync_releases.py
   workflows/
+    ci.yml
     sync-releases.yml
 ```
 
@@ -51,7 +53,16 @@ python3 -m http.server 4173
 
 Then open <http://localhost:4173/>.
 
-To test the release synchronization script:
+Pull requests and pushes to `main` run the CI workflow: static page checks
+(i18n parity, English fallback, download markers, head meta, JavaScript
+syntax) plus the release synchronization tests. Run them locally with:
+
+```sh
+python3 .github/scripts/check_page.py
+python3 .github/scripts/test_sync_releases.py
+```
+
+To test the release synchronization script against the live releases:
 
 ```sh
 python3 .github/scripts/test_sync_releases.py
