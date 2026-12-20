@@ -98,6 +98,8 @@
     .project-copy { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); }
     .project-copy h2 { margin: 0 0 15px; font: 500 clamp(29px, 4vw, 43px)/1.12 var(--display); letter-spacing: -.03em; }
     .project-copy > p { max-width: 620px; color: var(--muted); margin-bottom: 27px; }
+    .project-copy .project-title { margin-bottom: 2px; font-size: clamp(34px, 4.5vw, 48px); }
+    .project-copy .project-tagline { max-width: none; margin-bottom: 18px; color: var(--ink); font: 400 clamp(22px, 3vw, 32px)/1.2 var(--display); letter-spacing: -.02em; }
     .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .feature { min-height: 76px; padding: 13px 14px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .65); background: var(--chip); }
     .feature strong { display: block; margin-bottom: 3px; font-size: 12px; }
@@ -105,8 +107,8 @@
     .project-copy .hero-links { padding-top: 22px; }
     .project-aside { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 18px; padding: 28px 25px; border-left: 1px solid var(--line); background: var(--soft); text-align: center; }
     .aside-top { align-self: stretch; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-    .app-icon { display: grid; place-items: center; width: min(230px, 100%); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: calc(var(--radius) * .8); box-shadow: var(--shadow); }
-    .app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+    .app-icon { display: grid; place-items: center; width: min(230px, 100%); aspect-ratio: 1; margin-inline: auto; overflow: hidden; padding: 8px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); background: #ffffff; box-shadow: var(--shadow); }
+    .app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: calc(var(--radius) * .55); }
     .icon-subcaption { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 0; padding-top: 19px; border-top: 1px solid var(--line); }
     .stat strong { display: block; font: 500 21px/1.1 var(--display); }
@@ -157,8 +159,8 @@
             <button class="control lang-control" id="language-toggle" type="button" aria-label="Switch language to Polish" lang="en">EN <span aria-hidden="true">↔</span> PL</button>
           </header>
         </div>
-        <h1 id="page-title">Nuflow</h1>
-        <p class="tagline" data-i18n="tagline">A calmer way to make EPUBs lighter, cleaner, and ready for your next chapter.</p>
+        <h1 id="page-title">RustedNewfie</h1>
+        <p class="tagline" data-i18n="tagline">Independent software for better digital books.</p>
       </section>
 
       <section aria-labelledby="project-heading">
@@ -166,7 +168,8 @@
         <article class="project-card">
           <div class="project-copy">
             <p class="kicker" data-i18n="cardKicker">EPUB optimizer · macOS &amp; Windows</p>
-            <h2 id="project-heading" data-i18n="projectTitle">Keep the story.<br>Lose the weight.</h2>
+            <h2 id="project-heading" class="project-title">Nuflow</h2>
+            <p class="project-tagline" data-i18n="projectTitle">Keep the story.<br>Lose the weight.</p>
             <p data-i18n="projectBody">Nuflow is a desktop app for macOS and Windows that batch-optimizes EPUBs: convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.</p>
             <div class="feature-grid">
               <div class="feature"><strong data-i18n="featureFormats">Three image formats</strong><span data-i18n="featureFormatsBody">Convert to WebP, JPEG, or PNG.</span></div>
@@ -223,7 +226,8 @@
         <article class="project-card">
           <div class="project-copy">
             <p class="kicker" data-i18n="nufolioKicker">EPUB metadata &amp; cover editor · macOS, Linux &amp; Windows</p>
-            <h2 id="nufolio-heading" data-i18n="nufolioTitle">Every book,<br>beautifully catalogued.</h2>
+            <h2 id="nufolio-heading" class="project-title">Nufolio</h2>
+            <p class="project-tagline" data-i18n="nufolioTitle">Every book,<br>beautifully catalogued.</p>
             <p data-i18n="nufolioBody">Nufolio is a desktop companion to Nuflow for editing EPUB 2 and EPUB 3 metadata and covers. Update book details, preview the OPF, and manage cover images while preserving the EPUB structure.</p>
             <div class="feature-grid">
               <div class="feature"><strong data-i18n="nufolioMetadata">EPUB 2 &amp; 3 metadata</strong><span data-i18n="nufolioMetadataBody">Edit book details with Sigil-compatible semantics.</span></div>
@@ -300,7 +304,7 @@
     const translations = {
       en: {
         themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "An independent open-source project",
-        tagline: "A calmer way to make EPUBs lighter, cleaner, and ready for your next chapter.", viewProject: "Explore the project", readme: "Read the README →", userGuide: "User Guide →",
+        tagline: "Independent software for better digital books.", viewProject: "Explore the project", readme: "Read the README →", userGuide: "User Guide →",
         downloadsHeading: "Download · v0.10.1", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64",
         downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
         downloadWindowsSetup: "↓ Installer (.exe)", downloadWindowsSetupDetail: "Guided setup",
@@ -324,7 +328,7 @@
       },
       pl: {
         themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależny projekt open source",
-        tagline: "Prosty sposób, by odchudzić i uporządkować EPUB-y przed kolejnym rozdziałem.", viewProject: "Poznaj projekt", readme: "Przeczytaj README →", userGuide: "Podręcznik użytkownika →",
+        tagline: "Niezależne oprogramowanie dla lepszych książek cyfrowych.", viewProject: "Poznaj projekt", readme: "Przeczytaj README →", userGuide: "Podręcznik użytkownika →",
         downloadsHeading: "Pobierz · v0.10.1", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64",
         downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
         downloadWindowsSetup: "↓ Instalator (.exe)", downloadWindowsSetupDetail: "Instalacja krok po kroku",
