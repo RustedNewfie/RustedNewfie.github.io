@@ -3,8 +3,10 @@
 This repository contains the one-page portfolio published as a GitHub Pages site at
 <https://rustednewfie.github.io/>.
 
-The page presents the [Nuflow - EPUB Optimizer](https://github.com/RustedNewfie/Nuflow)
-project and provides direct downloads for supported macOS and Windows builds.
+The page presents two open-source EPUB tools:
+[Nuflow](https://github.com/RustedNewfie/Nuflow), an EPUB optimizer, and
+[Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor.
+It provides direct downloads for currently published macOS and Windows builds.
 
 ## Features
 
@@ -15,6 +17,7 @@ project and provides direct downloads for supported macOS and Windows builds.
 - Responsive desktop and mobile layout
 - Direct macOS Apple Silicon, Intel, and Universal downloads
 - Windows x64 installer and portable downloads
+- Separate project cards, icons, repository links, and release downloads for Nuflow and Nufolio
 - Automated visitor analytics through GoatCounter
 - Automated release synchronization through GitHub Actions
 
@@ -24,6 +27,7 @@ project and provides direct downloads for supported macOS and Windows builds.
 index.html
 assets/
   icon_lineart_squircle.png
+  nufolio-icon.png
 .github/
   scripts/
     sync-nuflow-release.py
@@ -72,6 +76,9 @@ Workflow configuration:
 
 The workflow needs repository `contents: write` permission. It uses the
 GitHub Actions bot to commit changes to the `main` branch.
+
+Nufolio's card currently links to the assets in its latest published release.
+Its version and download links are not yet synchronized automatically.
 
 ## Analytics
 

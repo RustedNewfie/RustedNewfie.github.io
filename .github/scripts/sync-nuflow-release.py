@@ -59,7 +59,7 @@ def update_page(html, release):
         html,
     )
     updated = re.sub(
-        r'(<div class="stat"><strong>)\d+\.\d+\.\d+'
+        r'(<div class="stat"><strong data-project-version="nuflow">)\d+\.\d+\.\d+'
         r'(</strong><span data-i18n="version">)',
         rf"\g<1>{version}\g<2>",
         updated,
@@ -91,7 +91,7 @@ def update_page(html, release):
         f"Pobierz · v{version}",
         f'downloadsHeading: "Download · v{version}"',
         f'downloadsHeading: "Pobierz · v{version}"',
-        f"<div class=\"stat\"><strong>{version}</strong>"
+        f"<div class=\"stat\"><strong data-project-version=\"nuflow\">{version}</strong>"
         f"<span data-i18n=\"version\">",
     )
     if any(marker not in updated for marker in required):

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f0e8">
-  <meta name="description" content="Nuflow — a thoughtful, open-source EPUB optimizer by RustedNewfie.">
-  <title>Nuflow — RustedNewfie</title>
+  <meta name="description" content="Nuflow and Nufolio — open-source EPUB tools by RustedNewfie.">
+  <title>RustedNewfie — Nuflow &amp; Nufolio</title>
   <style>
     :root {
       color-scheme: light;
@@ -94,6 +94,7 @@
     .section-label { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
     .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .project-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+    .project-card + .project-card { margin-top: 18px; }
     .project-copy { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); }
     .project-copy h2 { margin: 0 0 15px; font: 500 clamp(29px, 4vw, 43px)/1.12 var(--display); letter-spacing: -.03em; }
     .project-copy > p { max-width: 620px; color: var(--muted); margin-bottom: 27px; }
@@ -161,7 +162,7 @@
       </section>
 
       <section aria-labelledby="project-heading">
-        <div class="section-label"><span data-i18n="projectLabel">01 / The project</span></div>
+        <div class="section-label"><span data-i18n="projectLabel">01 / Project</span></div>
         <article class="project-card">
           <div class="project-copy">
             <p class="kicker" data-i18n="cardKicker">EPUB optimizer · macOS &amp; Windows</p>
@@ -189,31 +190,89 @@
               <p class="icon-subcaption" data-i18n="iconCaption">The Newfoundland, helping books breathe.</p>
             </div>
             <div class="downloads" aria-labelledby="downloads-heading">
-              <h2 class="downloads-heading" id="downloads-heading" data-i18n="downloadsHeading">Download · v0.10.0</h2>
+              <h2 class="downloads-heading" id="downloads-heading" data-i18n="downloadsHeading">Download · v0.10.1</h2>
               <h3 class="downloads-platform" data-i18n="downloadMacHeading">macOS</h3>
               <div class="download-grid">
-                <a class="download-link" data-download="apple-silicon" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.0/Nuflow-0.10.0-apple-silicon.dmg" download>
+                <a class="download-link" data-download="apple-silicon" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.1/Nuflow-0.10.1-apple-silicon.dmg" download>
                   <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
                 </a>
-                <a class="download-link" data-download="intel" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.0/Nuflow-0.10.0-intel.dmg" download>
+                <a class="download-link" data-download="intel" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.1/Nuflow-0.10.1-intel.dmg" download>
                   <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
                 </a>
-                <a class="download-link" data-download="universal" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.0/Nuflow-0.10.0-universal.dmg" download>
+                <a class="download-link" data-download="universal" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.1/Nuflow-0.10.1-universal.dmg" download>
                   <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
                 </a>
               </div>
               <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 · x64</h3>
               <div class="download-grid windows-download-grid">
-                <a class="download-link" data-download="windows-setup" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.0/Nuflow-0.10.0-windows-x64-setup.exe" download>
+                <a class="download-link" data-download="windows-setup" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.1/Nuflow-0.10.1-windows-x64-setup.exe" download>
                   <strong data-i18n="downloadWindowsSetup">↓ Installer (.exe)</strong><span data-i18n="downloadWindowsSetupDetail">Guided setup</span>
                 </a>
-                <a class="download-link" data-download="windows-portable" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.0/Nuflow-0.10.0-windows-x64-portable.zip" download>
+                <a class="download-link" data-download="windows-portable" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.1/Nuflow-0.10.1-windows-x64-portable.zip" download>
                   <strong data-i18n="downloadWindowsPortable">↓ Portable (.zip)</strong><span data-i18n="downloadWindowsPortableDetail">No installation required</span>
                 </a>
               </div>
             </div>
             <div class="stats">
-              <div class="stat"><strong>0.10.0</strong><span data-i18n="version">Version</span></div>
+              <div class="stat"><strong data-project-version="nuflow">0.10.1</strong><span data-i18n="version">Version</span></div>
+              <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
+              <div class="stat"><strong>MIT</strong><span data-i18n="license">License</span></div>
+            </div>
+          </aside>
+        </article>
+        <article class="project-card">
+          <div class="project-copy">
+            <p class="kicker" data-i18n="nufolioKicker">EPUB metadata &amp; cover editor · macOS, Linux &amp; Windows</p>
+            <h2 id="nufolio-heading" data-i18n="nufolioTitle">Every book,<br>beautifully catalogued.</h2>
+            <p data-i18n="nufolioBody">Nufolio is a desktop companion to Nuflow for editing EPUB 2 and EPUB 3 metadata and covers. Update book details, preview the OPF, and manage cover images while preserving the EPUB structure.</p>
+            <div class="feature-grid">
+              <div class="feature"><strong data-i18n="nufolioMetadata">EPUB 2 &amp; 3 metadata</strong><span data-i18n="nufolioMetadataBody">Edit book details with Sigil-compatible semantics.</span></div>
+              <div class="feature"><strong data-i18n="nufolioCovers">Cover &amp; image manager</strong><span data-i18n="nufolioCoversBody">Preview, replace, add, or remove EPUB images.</span></div>
+              <div class="feature"><strong data-i18n="nufolioSafe">Careful EPUB saving</strong><span data-i18n="nufolioSafeBody">Preserve archive structure and compress efficiently.</span></div>
+              <div class="feature"><strong data-i18n="nufolioThemes">E-Ink &amp; 44 languages</strong><span data-i18n="nufolioThemesBody">A familiar design, available in your language.</span></div>
+            </div>
+            <div class="hero-links">
+              <a class="button-link" href="https://github.com/RustedNewfie/Nufolio" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                <span data-i18n="nufolioExplore">Explore Nufolio</span>
+              </a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nufolio#readme" target="_blank" rel="noreferrer" data-i18n="nufolioReadme">Read the README →</a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nufolio/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="nufolioGuide">User Guide →</a>
+            </div>
+          </div>
+          <aside class="project-aside" aria-label="Nufolio project details">
+            <div class="aside-top"><span data-i18n="nufolioMark">Project mark</span><span>NU—02</span></div>
+            <div>
+              <div class="app-icon"><img src="./assets/nufolio-icon.png" alt="Nufolio Newfoundland dog and book icon" width="512" height="512" loading="lazy"></div>
+              <p class="icon-subcaption" data-i18n="nufolioIconCaption">A thoughtful home for every book.</p>
+            </div>
+            <div class="downloads" aria-labelledby="nufolio-downloads-heading">
+              <h2 class="downloads-heading" id="nufolio-downloads-heading" data-i18n="nufolioDownloads">Downloads · v0.0.1</h2>
+              <h3 class="downloads-platform" data-i18n="downloadMacHeading">macOS</h3>
+              <div class="download-grid">
+                <a class="download-link" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.1/Nufolio-0.0.1-apple-silicon.dmg" download>
+                  <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
+                </a>
+                <a class="download-link" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.1/Nufolio-0.0.1-intel.dmg" download>
+                  <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
+                </a>
+                <a class="download-link" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.1/Nufolio-0.0.1-universal.dmg" download>
+                  <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
+                </a>
+              </div>
+              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 · x64</h3>
+              <div class="download-grid windows-download-grid">
+                <a class="download-link" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.1/Nufolio-0.0.1-windows-x64-setup.exe" download>
+                  <strong data-i18n="downloadWindowsSetup">↓ Installer (.exe)</strong><span data-i18n="downloadWindowsSetupDetail">Guided setup</span>
+                </a>
+                <a class="download-link" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.1/Nufolio-0.0.1-windows-x64-portable.zip" download>
+                  <strong data-i18n="downloadWindowsPortable">↓ Portable (.zip)</strong><span data-i18n="downloadWindowsPortableDetail">No installation required</span>
+                </a>
+              </div>
+              <p class="icon-subcaption" data-i18n="nufolioLinuxNote">Linux builds are in development.</p>
+            </div>
+            <div class="stats">
+              <div class="stat"><strong>0.0.1</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
               <div class="stat"><strong>MIT</strong><span data-i18n="license">License</span></div>
             </div>
@@ -223,7 +282,7 @@
 
       <section class="dev-section" aria-labelledby="developer-heading">
         <div>
-          <p class="kicker" data-i18n="developerLabel">02 / The developer</p>
+          <p class="kicker" data-i18n="developerLabel">03 / The developer</p>
           <h2 id="developer-heading"><span class="dev-name">RustedNewfie</span></h2>
           <p data-i18n="developerBio">Independent maker building useful, carefully crafted software. Nuflow is written in Rust with eframe/egui for macOS.</p>
         </div>
@@ -242,22 +301,31 @@
       en: {
         themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "An independent open-source project",
         tagline: "A calmer way to make EPUBs lighter, cleaner, and ready for your next chapter.", viewProject: "Explore the project", readme: "Read the README →", userGuide: "User Guide →",
-        downloadsHeading: "Download · v0.10.0", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64",
+        downloadsHeading: "Download · v0.10.1", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64",
         downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
         downloadWindowsSetup: "↓ Installer (.exe)", downloadWindowsSetupDetail: "Guided setup",
         downloadWindowsPortable: "↓ Portable (.zip)", downloadWindowsPortableDetail: "No installation required",
-        projectLabel: "01 / The project", cardKicker: "EPUB optimizer · macOS &amp; Windows", projectTitle: "Keep the story.<br>Lose the weight.",
+        projectLabel: "01 / Project", cardKicker: "EPUB optimizer · macOS &amp; Windows", projectTitle: "Keep the story.<br>Lose the weight.",
         projectBody: "Nuflow is a desktop app for macOS and Windows that batch-optimizes EPUBs: convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.",
         featureFormats: "Three image formats", featureFormatsBody: "Convert to WebP, JPEG, or PNG.", featureFlow: "Reader-ready cleanup", featureFlowBody: "Clean fonts, XHTML, and reflow-breaking CSS.",
         featureSafe: "Preview & validate", featureSafeBody: "Review savings and copy the compact conversion log.", featureOpen: "Made to be open", featureOpenBody: "Free and open source under the MIT license.",
         asideLabel: "Project mark", iconCaption: "The Newfoundland, helping books breathe.", version: "Version", languages: "Languages", license: "License",
-        developerLabel: "02 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow is written in Rust with eframe/egui for macOS and Windows.",
+        nufolioKicker: "EPUB metadata &amp; cover editor · macOS, Linux &amp; Windows", nufolioTitle: "Every book,<br>beautifully catalogued.",
+        nufolioBody: "Nufolio is a desktop companion to Nuflow for editing EPUB 2 and EPUB 3 metadata and covers. Update book details, preview the OPF, and manage cover images while preserving the EPUB structure.",
+        nufolioMetadata: "EPUB 2 &amp; 3 metadata", nufolioMetadataBody: "Edit book details with Sigil-compatible semantics.",
+        nufolioCovers: "Cover &amp; image manager", nufolioCoversBody: "Preview, replace, add, or remove EPUB images.",
+        nufolioSafe: "Careful EPUB saving", nufolioSafeBody: "Preserve archive structure and compress efficiently.",
+        nufolioThemes: "E-Ink &amp; 44 languages", nufolioThemesBody: "A familiar design, available in your language.",
+        nufolioExplore: "Explore Nufolio", nufolioReadme: "Read the README →", nufolioGuide: "User Guide →",
+        nufolioMark: "Project mark", nufolioIconCaption: "A thoughtful home for every book.",
+        nufolioDownloads: "Downloads · v0.0.1", nufolioLinuxNote: "No Linux package is available in the latest release.",
+        developerLabel: "03 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow and Nufolio are open-source desktop apps written in Rust.",
         website: "Website →", contact: "Email →", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
       },
       pl: {
         themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależny projekt open source",
         tagline: "Prosty sposób, by odchudzić i uporządkować EPUB-y przed kolejnym rozdziałem.", viewProject: "Poznaj projekt", readme: "Przeczytaj README →", userGuide: "Podręcznik użytkownika →",
-        downloadsHeading: "Pobierz · v0.10.0", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64",
+        downloadsHeading: "Pobierz · v0.10.1", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64",
         downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
         downloadWindowsSetup: "↓ Instalator (.exe)", downloadWindowsSetupDetail: "Instalacja krok po kroku",
         downloadWindowsPortable: "↓ Wersja portable (.zip)", downloadWindowsPortableDetail: "Bez instalacji",
@@ -266,7 +334,16 @@
         featureFormats: "Trzy formaty obrazów", featureFormatsBody: "Konwersja do WebP, JPEG lub PNG.", featureFlow: "Porządkowanie dla czytników", featureFlowBody: "Czyści czcionki, XHTML i CSS utrudniający zmianę układu.",
         featureSafe: "Podgląd i walidacja", featureSafeBody: "Sprawdź oszczędności i skopiuj zwięzły raport konwersji.", featureOpen: "Projekt open source", featureOpenBody: "Darmowe oprogramowanie na licencji MIT.",
         asideLabel: "Znak projektu", iconCaption: "Nowofundland pomaga książkom złapać oddech.", version: "Wersja", languages: "Języki", license: "Licencja",
-        developerLabel: "02 / Twórca", developerBio: "Niezależny twórca, który buduje przydatne i dopracowane oprogramowanie. Nuflow powstał w Rust z użyciem eframe/egui dla macOS i Windows.",
+        nufolioKicker: "Edytor metadanych i okładek EPUB · macOS, Linux i Windows", nufolioTitle: "Każda książka<br>pięknie skatalogowana.",
+        nufolioBody: "Nufolio to aplikacja towarzysząca Nuflow, służąca do edycji metadanych i okładek EPUB 2 oraz EPUB 3. Umożliwia aktualizację informacji o książce, podgląd OPF i zarządzanie obrazami okładek z zachowaniem struktury EPUB.",
+        nufolioMetadata: "Metadane EPUB 2 i 3", nufolioMetadataBody: "Edytuj informacje o książce zgodnie z semantyką Sigil.",
+        nufolioCovers: "Okładki i obrazy", nufolioCoversBody: "Przeglądaj, zmieniaj, dodawaj i usuwaj obrazy EPUB.",
+        nufolioSafe: "Bezpieczny zapis EPUB", nufolioSafeBody: "Zachowuje strukturę archiwum i skutecznie kompresuje.",
+        nufolioThemes: "E-Ink i 44 języki", nufolioThemesBody: "Znany styl interfejsu dostępny w Twoim języku.",
+        nufolioExplore: "Poznaj Nufolio", nufolioReadme: "Przeczytaj README →", nufolioGuide: "Podręcznik użytkownika →",
+        nufolioMark: "Znak projektu", nufolioIconCaption: "Dopracowany dom dla każdej książki.",
+        nufolioDownloads: "Pobierz · v0.0.1", nufolioLinuxNote: "Najnowsze wydanie nie zawiera wersji dla Linuksa.",
+        developerLabel: "03 / Twórca", developerBio: "Niezależny twórca przydatnego i dopracowanego oprogramowania. Nuflow i Nufolio to otwarte aplikacje desktopowe napisane w Rust.",
         website: "Strona →", contact: "E-mail →", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
       }
     };

@@ -1,6 +1,6 @@
 ---
 name: rustednewfie-profile-maintainer
-description: maintain RustedNewfie's one-page GitHub Pages portfolio, bilingual EN/PL translations, E-Ink and color themes, download links, GoatCounter analytics, and Nuflow release synchronization.
+description: maintain RustedNewfie's one-page GitHub Pages portfolio, bilingual EN/PL translations, E-Ink and color themes, Nuflow and Nufolio project cards, download links, GoatCounter analytics, and Nuflow release synchronization.
 ---
 # RustedNewfie profile-site maintenance
 
@@ -16,7 +16,7 @@ frontend build, or server-side runtime.
 
 - `index.html` contains HTML, CSS, translations, theme logic, language logic,
   release download buttons, and GoatCounter integration.
-- `assets/icon_lineart_squircle.png` is the Nuflow project icon.
+- `assets/icon_lineart_squircle.png` and `assets/nufolio-icon.png` are the Nuflow and Nufolio project icons.
 - `.github/scripts/sync-nuflow-release.py` reads the latest stable Nuflow
   release and updates the version and installer links.
 - `.github/scripts/test_sync_nuflow_release.py` verifies synchronization behavior.
@@ -30,11 +30,14 @@ frontend build, or server-side runtime.
 - Preserve manual language choice after it is selected.
 - Preserve the E-Ink and color theme controls and persisted theme preference.
 - Keep the Nuflow project, developer, download, and external repository links intact.
+- Keep both project cards and their bilingual descriptions; Nufolio's version and assets currently reflect its latest published release.
 - Keep download links as direct assets from
   `RustedNewfie/Nuflow/releases/download`.
+- Keep Nufolio download links tied to published assets from
+  `RustedNewfie/Nufolio/releases/download`; its release links are currently maintained manually.
 - Do not display GoatCounter or other analytics data on the public page.
 - Do not commit secrets or tracking credentials.
-- Keep links and visible version text synchronized with the latest stable release.
+- Keep Nuflow's links and visible version synced with its latest stable release; keep Nufolio's card synced with its latest published release.
 
 ## Page maintenance
 
@@ -111,6 +114,10 @@ Source repository:
 Nuflow project:
 
 - <https://github.com/RustedNewfie/Nuflow>
+
+Nufolio project:
+
+- <https://github.com/RustedNewfie/Nufolio>
 
 ## Handoff
 
