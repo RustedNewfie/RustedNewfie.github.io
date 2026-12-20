@@ -31,8 +31,9 @@ index.html
 robots.txt
 sitemap.xml
 assets/
-  icon_lineart_squircle.png
-  nufolio-icon.png
+  icon_lineart_squircle.png / .webp
+  nufolio-icon.png / .webp
+  og-image.png (1200x630 social preview)
 .github/
   scripts/
     check_page.py
