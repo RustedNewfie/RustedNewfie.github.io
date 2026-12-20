@@ -1,4 +1,4 @@
-name: Sync Nuflow release
+name: Sync release links
 
 on:
   schedule:
@@ -9,31 +9,31 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-nuflow-release
+  group: sync-releases
   cancel-in-progress: false
 
 jobs:
-  sync-release:
+  sync-releases:
     runs-on: ubuntu-latest
     steps:
       - name: Check out profile site
         uses: actions/checkout@v4
 
       - name: Test release synchronization
-        run: python3 .github/scripts/test_sync_nuflow_release.py
+        run: python3 .github/scripts/test_sync_releases.py
 
-      - name: Sync latest Nuflow release
-        run: python3 .github/scripts/sync-nuflow-release.py
+      - name: Sync latest Nuflow and Nufolio releases
+        run: python3 .github/scripts/sync-releases.py
 
       - name: Publish updated version and download links
         run: |
           if git diff --quiet -- index.html; then
-            echo "The site already points to the latest Nuflow release."
+            echo "The site already points to the latest releases."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git commit -m "Sync Nuflow release links"
+          git commit -m "Sync release links"
           git push
