@@ -31,10 +31,10 @@ assets/
   nufolio-icon.png
 .github/
   scripts/
-    sync-nuflow-release.py
-    test_sync_nuflow_release.py
+    sync-releases.py
+    test_sync_releases.py
   workflows/
-    sync-nuflow-release.yml
+    sync-releases.yml
 ```
 
 ## Preview locally
@@ -50,37 +50,36 @@ Then open <http://localhost:4173/>.
 To test the release synchronization script:
 
 ```sh
-python3 .github/scripts/test_sync_nuflow_release.py
-python3 .github/scripts/sync-nuflow-release.py
+python3 .github/scripts/test_sync_releases.py
+python3 .github/scripts/sync-releases.py
 ```
 
-The live sync script reads the latest stable release and verifies that all
-seven supported assets exist before changing `index.html`: Apple Silicon,
-Intel, Universal, Windows setup, Windows portable, and Linux x86_64 and ARM64
-AppImages.
+The live sync script reads the latest stable Nuflow and Nufolio releases and
+verifies that all seven supported assets exist for each project before
+changing `index.html`: Apple Silicon, Intel, Universal, Windows setup,
+Windows portable, and Linux x86_64 and ARM64 AppImages. Synchronization is
+atomic: if either release is incomplete, the page is left unchanged.
 
 ## Automatic release updates
 
-The `Sync Nuflow release` GitHub Actions workflow:
+The `Sync release links` GitHub Actions workflow:
 
 - runs every six hours
 - can be run manually from Actions
-- reads the latest stable Nuflow release
-- updates the version label and download URLs in `index.html`
+- reads the latest stable Nuflow and Nufolio releases
+- updates both version labels and download URLs in `index.html`
 - creates a commit only when the page changes
 - runs the Python regression tests before synchronization
 
 Workflow configuration:
 
 ```text
-.github/workflows/sync-nuflow-release.yml
+.github/workflows/sync-releases.yml
 ```
 
 The workflow needs repository `contents: write` permission. It uses the
 GitHub Actions bot to commit changes to the `main` branch.
 
-Nufolio's card currently links to the assets in its latest published release.
-Its version and download links are not yet synchronized automatically.
 
 ## Analytics
 
