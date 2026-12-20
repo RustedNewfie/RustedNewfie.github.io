@@ -27,8 +27,9 @@ It provides direct downloads for currently published macOS, Windows, and Linux b
 ```text
 index.html
 assets/
-  icon_lineart_squircle.png
-  nufolio-icon.png
+  icon_lineart_squircle.png / .webp
+  nufolio-icon.png / .webp
+  og-image.png (1200x630 social preview)
 .github/
   scripts/
     sync-releases.py
