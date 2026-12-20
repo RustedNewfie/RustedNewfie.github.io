@@ -33,6 +33,9 @@ frontend build, or server-side runtime.
 - Keep both project cards and their bilingual descriptions; Nufolio's version and assets currently reflect its latest published release.
 - Keep download links as direct assets from
   `RustedNewfie/Nuflow/releases/download`.
+- Keep Nuflow download keys synchronized for all targets: Apple Silicon, Intel,
+  Universal, Windows setup, Windows portable, Linux x86_64 AppImage, and Linux
+  ARM64 AppImage.
 - Keep Nufolio download links tied to published assets from
   `RustedNewfie/Nufolio/releases/download`; its release links are currently maintained manually.
 - Do not display GoatCounter or other analytics data on the public page.
@@ -74,6 +77,8 @@ The supported download keys are:
 - `universal`
 - `windows-setup`
 - `windows-portable`
+- `linux-x86_64`
+- `linux-aarch64`
 
 Before changing the updater:
 

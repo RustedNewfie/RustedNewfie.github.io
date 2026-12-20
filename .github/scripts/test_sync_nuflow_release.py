@@ -9,7 +9,7 @@ SYNC = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(SYNC)
 
 
-def release(version="0.10.1"):
+def release(version="0.10.3"):
     tag = f"v{version}"
     return {
         "tag_name": tag,
@@ -33,18 +33,18 @@ class ReleaseSyncTests(unittest.TestCase):
         self.page = Path("index.html").read_text(encoding="utf-8")
 
     def test_updates_version_labels_and_each_installer_url(self):
-        updated = SYNC.update_page(self.page, release("0.10.2"))
-        self.assertIn("Download · v0.10.2", updated)
-        self.assertIn("Pobierz · v0.10.2", updated)
-        self.assertIn('<strong data-project-version="nuflow">0.10.2</strong>', updated)
-        self.assertIn('<div class="stat"><strong>0.0.1</strong>', updated)
+        updated = SYNC.update_page(self.page, release("0.10.4"))
+        self.assertIn("Download · v0.10.4", updated)
+        self.assertIn("Pobierz · v0.10.4", updated)
+        self.assertIn('<strong data-project-version="nuflow">0.10.4</strong>', updated)
+        self.assertIn('<div class="stat"><strong>0.0.3</strong>', updated)
         for key, suffix in SYNC.DOWNLOADS.items():
             self.assertIn(
                 f'data-download="{key}" href="https://github.com/RustedNewfie/'
-                f"Nuflow/releases/download/v0.10.2/Nuflow-0.10.2-{suffix}",
+                f"Nuflow/releases/download/v0.10.4/Nuflow-0.10.4-{suffix}",
                 updated,
             )
-        self.assertNotIn("0.10.1", updated)
+        self.assertNotIn("0.10.2", updated)
 
     def test_missing_installer_fails_without_returning_updated_page(self):
         invalid_release = release()

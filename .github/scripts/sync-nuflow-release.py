@@ -17,6 +17,8 @@ DOWNLOADS = {
     "universal": "universal.dmg",
     "windows-setup": "windows-x64-setup.exe",
     "windows-portable": "windows-x64-portable.zip",
+    "linux-x86_64": "linux-x86_64.AppImage",
+    "linux-aarch64": "linux-aarch64.AppImage",
 }
 VERSION_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
 
@@ -159,7 +161,7 @@ def main():
             print("The page already points to the latest Nuflow release.")
             return
         PAGE.write_text(updated, encoding="utf-8")
-        print("Updated the Nuflow version and all five platform download links.")
+        print("Updated the Nuflow version and all seven platform download links.")
     except (OSError, ValueError, KeyError, TimeoutError) as error:
         print(f"Release sync failed: {error}", file=sys.stderr)
         raise SystemExit(1) from error

@@ -6,7 +6,7 @@ This repository contains the one-page portfolio published as a GitHub Pages site
 The page presents two open-source EPUB tools:
 [Nuflow](https://github.com/RustedNewfie/Nuflow), an EPUB optimizer, and
 [Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor.
-It provides direct downloads for currently published macOS and Windows builds.
+It provides direct downloads for currently published macOS, Windows, and Linux builds.
 
 ## Features
 
@@ -17,6 +17,7 @@ It provides direct downloads for currently published macOS and Windows builds.
 - Responsive desktop and mobile layout
 - Direct macOS Apple Silicon, Intel, and Universal downloads
 - Windows x64 installer and portable downloads
+- Linux x86_64 and ARM64 AppImage downloads
 - Separate project cards, icons, repository links, and release downloads for Nuflow and Nufolio
 - Automated visitor analytics through GoatCounter
 - Automated release synchronization through GitHub Actions
@@ -53,9 +54,10 @@ python3 .github/scripts/test_sync_nuflow_release.py
 python3 .github/scripts/sync-nuflow-release.py
 ```
 
-The live sync script reads the latest stable release and verifies that the
-Apple Silicon, Intel, Universal, Windows setup, and Windows portable assets
-exist before changing `index.html`.
+The live sync script reads the latest stable release and verifies that all
+seven supported assets exist before changing `index.html`: Apple Silicon,
+Intel, Universal, Windows setup, Windows portable, and Linux x86_64 and ARM64
+AppImages.
 
 ## Automatic release updates
 
