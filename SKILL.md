@@ -1,13 +1,13 @@
 ---
 name: rustednewfie-profile-maintainer
-description: maintain RustedNewfie's one-page GitHub Pages portfolio, bilingual EN/PL translations, E-Ink and color themes, Nuflow and Nufolio project cards, download links, GoatCounter analytics, and Nuflow release synchronization.
+description: maintain RustedNewfie's one-page GitHub Pages portfolio, bilingual EN/PL translations, E-Ink and color themes, Nuflow and Nufolio project cards, download links, GoatCounter analytics, and Nuflow and Nufolio release synchronization.
 ---
 # RustedNewfie profile-site maintenance
 
 ## Read first
 
-Read `README.md`, `index.html`, `.github/workflows/sync-nuflow-release.yml`,
-and `.github/scripts/sync-nuflow-release.py` before making changes.
+Read `README.md`, `index.html`, `.github/workflows/sync-releases.yml`,
+and `.github/scripts/sync-releases.py` before making changes.
 
 This repository is a static GitHub Pages site. It has no package manifest,
 frontend build, or server-side runtime.
@@ -17,10 +17,10 @@ frontend build, or server-side runtime.
 - `index.html` contains HTML, CSS, translations, theme logic, language logic,
   release download buttons, and GoatCounter integration.
 - `assets/icon_lineart_squircle.png` and `assets/nufolio-icon.png` are the Nuflow and Nufolio project icons.
-- `.github/scripts/sync-nuflow-release.py` reads the latest stable Nuflow
-  release and updates the version and installer links.
-- `.github/scripts/test_sync_nuflow_release.py` verifies synchronization behavior.
-- `.github/workflows/sync-nuflow-release.yml` runs synchronization every six
+- `.github/scripts/sync-releases.py` reads the latest stable Nuflow and
+  Nufolio releases and updates both version labels and installer links.
+- `.github/scripts/test_sync_releases.py` verifies synchronization behavior.
+- `.github/workflows/sync-releases.yml` runs synchronization every six
   hours and supports manual runs.
 
 ## Product invariants
@@ -30,14 +30,14 @@ frontend build, or server-side runtime.
 - Preserve manual language choice after it is selected.
 - Preserve the E-Ink and color theme controls and persisted theme preference.
 - Keep the Nuflow project, developer, download, and external repository links intact.
-- Keep both project cards and their bilingual descriptions; Nufolio's version and assets currently reflect its latest published release.
+- Keep both project cards and their bilingual descriptions; both versions and assets reflect their latest published releases.
 - Keep download links as direct assets from
   `RustedNewfie/Nuflow/releases/download`.
 - Keep Nuflow download keys synchronized for all targets: Apple Silicon, Intel,
   Universal, Windows setup, Windows portable, Linux x86_64 AppImage, and Linux
   ARM64 AppImage.
 - Keep Nufolio download links tied to published assets from
-  `RustedNewfie/Nufolio/releases/download`; its release links are currently maintained manually.
+  `RustedNewfie/Nufolio/releases/download`, synchronized automatically like Nuflow's.
 - Do not display GoatCounter or other analytics data on the public page.
 - Do not commit secrets or tracking credentials.
 - Keep Nuflow's links and visible version synced with its latest stable release; keep Nufolio's card synced with its latest published release.
@@ -85,20 +85,23 @@ Before changing the updater:
 1. Run unit tests:
 
    ```sh
-   python3 .github/scripts/test_sync_nuflow_release.py
+   python3 .github/scripts/test_sync_releases.py
    ```
 
 2. Run it against the live latest release:
 
    ```sh
-   python3 .github/scripts/sync-nuflow-release.py
+   python3 .github/scripts/sync-releases.py
    ```
 
 3. Verify `index.html` only changes expected version labels and download URLs.
 
 The updater must exclude drafts and prereleases, require stable semantic
-versions, and require every supported installer asset. Never publish partial
-download sections if an asset is missing.
+versions, and require every supported installer asset for both projects.
+Synchronization is atomic: never publish a half-updated page if one
+project's release is incomplete. Download links carry
+`data-project="nuflow|nufolio"` and `data-download` markers; version stats
+carry `data-project-version`.
 
 GitHub Actions runs the tests before the live synchronization. The workflow
 uses `contents: write` and only creates a commit when `index.html` differs.
