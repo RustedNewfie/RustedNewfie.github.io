@@ -67,7 +67,7 @@ The `Sync release links` GitHub Actions workflow:
 - runs every six hours
 - can be run manually from Actions
 - reads the latest stable Nuflow and Nufolio releases
-- updates both version labels and download URLs in `index.html`
+- updates both version stats and download URLs in `index.html`
 - creates a commit only when the page changes
 - runs the Python regression tests before synchronization
 
