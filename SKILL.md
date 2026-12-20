@@ -39,6 +39,7 @@ frontend build, or server-side runtime.
 - Keep Nufolio download links tied to published assets from
   `RustedNewfie/Nufolio/releases/download`; its release links are currently maintained manually.
 - Do not display GoatCounter or other analytics data on the public page.
+- Keep the canonical link, favicon, and Open Graph/Twitter meta in the page head; the static HTML fallback text must match the English translations, since crawlers see it before JavaScript runs.
 - Do not commit secrets or tracking credentials.
 - Keep Nuflow's links and visible version synced with its latest stable release; keep Nufolio's card synced with its latest published release.
 
