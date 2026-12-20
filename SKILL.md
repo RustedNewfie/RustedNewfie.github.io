@@ -22,6 +22,10 @@ frontend build, or server-side runtime.
 - `.github/scripts/test_sync_releases.py` verifies synchronization behavior.
 - `.github/workflows/sync-releases.yml` runs synchronization every six
   hours and supports manual runs.
+- `.github/scripts/check_page.py` validates i18n parity, the English
+  fallback, download markers, head meta, and JavaScript syntax;
+  `.github/workflows/ci.yml` runs it and the sync tests on pull requests
+  and pushes to `main`.
 
 ## Product invariants
 
@@ -51,7 +55,13 @@ frontend build, or server-side runtime.
 4. Use the existing square 1px E-Ink visual system for the E-Ink theme.
 5. Keep color-theme styling isolated under `body[data-theme="color"]`.
 
-Validate local HTML and JavaScript before publishing:
+Run the page checks and sync tests, and validate local HTML and JavaScript
+before publishing:
+
+```sh
+python3 .github/scripts/check_page.py
+python3 .github/scripts/test_sync_releases.py
+```
 
 ```sh
 python3 -m http.server 4173
