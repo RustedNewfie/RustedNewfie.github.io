@@ -19,6 +19,9 @@ jobs:
       - name: Check out profile site
         uses: actions/checkout@v4
 
+      - name: Test release synchronization
+        run: python3 .github/scripts/test_sync_nuflow_release.py
+
       - name: Sync latest Nuflow release
         run: python3 .github/scripts/sync-nuflow-release.py
 

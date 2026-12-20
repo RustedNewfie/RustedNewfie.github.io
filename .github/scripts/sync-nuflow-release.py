@@ -11,7 +11,13 @@ from urllib.request import Request, urlopen
 REPOSITORY = "RustedNewfie/Nuflow"
 LATEST_RELEASE_PAGE = f"https://github.com/{REPOSITORY}/releases/latest"
 PAGE = Path("index.html")
-ARCHITECTURES = ("apple-silicon", "intel", "universal")
+DOWNLOADS = {
+    "apple-silicon": "apple-silicon.dmg",
+    "intel": "intel.dmg",
+    "universal": "universal.dmg",
+    "windows-setup": "windows-x64-setup.exe",
+    "windows-portable": "windows-x64-portable.zip",
+}
 VERSION_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
 
 
@@ -23,8 +29,8 @@ def release_downloads(release):
     version = match.group("version")
     tag = release["tag_name"]
     expected_names = {
-        f"Nuflow-{version}-{architecture}.dmg": architecture
-        for architecture in ARCHITECTURES
+        f"Nuflow-{version}-{suffix}": key
+        for key, suffix in DOWNLOADS.items()
     }
     found = {}
     for asset in release.get("assets", []):
@@ -38,7 +44,7 @@ def release_downloads(release):
                 raise ValueError(f"Unexpected download URL for {name}.")
             found[expected_names[name]] = (name, url)
 
-    missing = set(ARCHITECTURES) - found.keys()
+    missing = set(DOWNLOADS) - found.keys()
     if missing:
         raise ValueError(f"Release is missing installer assets: {', '.join(sorted(missing))}")
     return version, found
@@ -48,7 +54,7 @@ def update_page(html, release):
     version, downloads = release_downloads(release)
     updated = re.sub(
         r'(<h2 class="downloads-heading" id="downloads-heading" '
-        r'data-i18n="downloadsHeading">[^<]* · v)\d+\.\d+\.\d+(</h2>)',
+        r'data-i18n="downloadsHeading">[^<]* · v?)\d+\.\d+\.\d+(</h2>)',
         rf"\g<1>{version}\g<2>",
         html,
     )
@@ -59,7 +65,7 @@ def update_page(html, release):
         updated,
     )
     updated, heading_replacements = re.subn(
-        r'(downloadsHeading: "(?:Download for macOS|Pobierz na macOS) · v)'
+        r'(downloadsHeading: "(?:Download|Pobierz) · v?)'
         r'\d+\.\d+\.\d+(")',
         rf"\g<1>{version}\g<2>",
         updated,
@@ -69,24 +75,22 @@ def update_page(html, release):
             f"Expected English and Polish download headings; found {heading_replacements}."
         )
 
-    for architecture, (_, url) in downloads.items():
+    for key, (_, url) in downloads.items():
         pattern = re.compile(
-            rf'(<a class="download-link" href=")'
-            rf'https://github\.com/{re.escape(REPOSITORY)}'
-            rf'/releases/download/v\d+\.\d+\.\d+/'
-            rf'Nuflow-\d+\.\d+\.\d+-{re.escape(architecture)}\.dmg(" download>)'
+            rf'(<a class="download-link" data-download="{re.escape(key)}" href=")'
+            rf'[^"]+(" download>)'
         )
         updated, replacements = pattern.subn(rf"\g<1>{url}\g<2>", updated)
         if replacements != 1:
             raise ValueError(
-                f"Expected exactly one {architecture} download link; found {replacements}."
+                f"Expected exactly one {key} download link; found {replacements}."
             )
 
     required = (
-        f"Download for macOS · v{version}",
-        f"Pobierz na macOS · v{version}",
-        f'downloadsHeading: "Download for macOS · v{version}"',
-        f'downloadsHeading: "Pobierz na macOS · v{version}"',
+        f"Download · v{version}",
+        f"Pobierz · v{version}",
+        f'downloadsHeading: "Download · v{version}"',
+        f'downloadsHeading: "Pobierz · v{version}"',
         f"<div class=\"stat\"><strong>{version}</strong>"
         f"<span data-i18n=\"version\">",
     )
@@ -127,8 +131,8 @@ def fetch_latest_release():
     )
 
     assets = []
-    for architecture in ARCHITECTURES:
-        name = f"Nuflow-{version}-{architecture}.dmg"
+    for key, suffix in DOWNLOADS.items():
+        name = f"Nuflow-{version}-{suffix}"
         path = f"/{REPOSITORY}/releases/download/{tag}/{name}"
         if f'href="{path}"' not in assets_html:
             raise ValueError(f"Latest release is missing installer asset {name}.")
@@ -155,7 +159,7 @@ def main():
             print("The page already points to the latest Nuflow release.")
             return
         PAGE.write_text(updated, encoding="utf-8")
-        print("Updated the Nuflow version and all three installer links.")
+        print("Updated the Nuflow version and all five platform download links.")
     except (OSError, ValueError, KeyError, TimeoutError) as error:
         print(f"Release sync failed: {error}", file=sys.stderr)
         raise SystemExit(1) from error

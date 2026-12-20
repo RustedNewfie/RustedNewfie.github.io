@@ -9,7 +9,7 @@ SYNC = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(SYNC)
 
 
-def release(version="0.9.17"):
+def release(version="0.10.1"):
     tag = f"v{version}"
     return {
         "tag_name": tag,
@@ -17,13 +17,13 @@ def release(version="0.9.17"):
         "prerelease": False,
         "assets": [
             {
-                "name": f"Nuflow-{version}-{architecture}.dmg",
+                "name": f"Nuflow-{version}-{suffix}",
                 "browser_download_url": (
                     f"https://github.com/RustedNewfie/Nuflow/releases/download/"
-                    f"{tag}/Nuflow-{version}-{architecture}.dmg"
+                    f"{tag}/Nuflow-{version}-{suffix}"
                 ),
             }
-            for architecture in SYNC.ARCHITECTURES
+            for suffix in SYNC.DOWNLOADS.values()
         ],
     }
 
@@ -34,15 +34,16 @@ class ReleaseSyncTests(unittest.TestCase):
 
     def test_updates_version_labels_and_each_installer_url(self):
         updated = SYNC.update_page(self.page, release())
-        self.assertIn("Download for macOS · v0.9.17", updated)
-        self.assertIn("Pobierz na macOS · v0.9.17", updated)
-        self.assertIn('<div class="stat"><strong>0.9.17</strong>', updated)
-        for architecture in SYNC.ARCHITECTURES:
+        self.assertIn("Download · v0.10.1", updated)
+        self.assertIn("Pobierz · v0.10.1", updated)
+        self.assertIn('<div class="stat"><strong>0.10.1</strong>', updated)
+        for key, suffix in SYNC.DOWNLOADS.items():
             self.assertIn(
-                f"Nuflow-0.9.17-{architecture}.dmg",
+                f'data-download="{key}" href="https://github.com/RustedNewfie/'
+                f"Nuflow/releases/download/v0.10.1/Nuflow-0.10.1-{suffix}",
                 updated,
             )
-        self.assertNotIn("0.9.16", updated)
+        self.assertNotIn("0.10.0", updated)
 
     def test_missing_installer_fails_without_returning_updated_page(self):
         invalid_release = release()
