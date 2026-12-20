@@ -28,6 +28,7 @@ frontend build, or server-side runtime.
 - Keep English and Polish content complete.
 - Polish browser locales should use Polish; every other locale should use English.
 - Preserve manual language choice after it is selected.
+- Keep aria labels translated via `data-i18n-aria`, the skip link, and the recommended-download highlight for the visitor's OS.
 - Preserve the E-Ink and color theme controls and persisted theme preference.
 - Keep the Nuflow project, developer, download, and external repository links intact.
 - Keep both project cards and their bilingual descriptions; both versions and assets reflect their latest published releases.

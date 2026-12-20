@@ -19,13 +19,17 @@ It provides direct downloads for currently published macOS, Windows, and Linux b
 - Windows x64 installer and portable downloads
 - Linux x86_64 and ARM64 AppImage downloads
 - Separate project cards, icons, repository links, and release downloads for Nuflow and Nufolio
-- Automated visitor analytics through GoatCounter
+- Recommended download highlighted for the visitor's operating system
+- Automated visitor analytics through GoatCounter (noted in the footer)
 - Automated release synchronization through GitHub Actions
 
 ## Repository layout
 
 ```text
 index.html
+404.html
+robots.txt
+sitemap.xml
 assets/
   icon_lineart_squircle.png
   nufolio-icon.png

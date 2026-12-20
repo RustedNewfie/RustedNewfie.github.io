@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f0e8">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Nuflow and Nufolio — open-source EPUB tools by RustedNewfie.">
   <title>RustedNewfie — Nuflow &amp; Nufolio</title>
   <link rel="canonical" href="https://rustednewfie.github.io/">
@@ -19,6 +19,12 @@
   <meta name="twitter:title" content="RustedNewfie — Nuflow &amp; Nufolio">
   <meta name="twitter:description" content="Nuflow and Nufolio — open-source EPUB tools by RustedNewfie.">
   <meta name="twitter:image" content="https://rustednewfie.github.io/assets/icon_lineart_squircle.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"SoftwareApplication","name":"Nuflow","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nuflow/releases/latest","url":"https://github.com/RustedNewfie/Nuflow"},
+    {"@type":"SoftwareApplication","name":"Nufolio","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nufolio/releases/latest","url":"https://github.com/RustedNewfie/Nufolio"}
+  ]}
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -153,18 +159,24 @@
       .feature { min-height: auto; }
       .footer { flex-direction: column; gap: 5px; }
     }
+    .skip-link { position: absolute; left: -9999px; top: 0; padding: 10px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); z-index: 10; }
+    .skip-link:focus { left: 12px; top: 12px; }
+    .download-link.recommended { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .download-link.recommended::after { content: attr(data-recommended-label); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .release-links { margin: 12px 0 0; font-size: 11px; text-align: left; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body data-theme="eink">
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
   <div class="shell">
-    <main>
+    <main id="main">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-topline">
           <p class="kicker" data-i18n="heroKicker">Independent open-source projects</p>
-          <header class="topbar" aria-label="Display settings">
+          <header class="topbar" aria-label="Display settings" data-i18n-aria="ariaDisplaySettings">
             <button class="control" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to color theme">
               <span class="control-label" data-i18n="themeLabel">Theme</span>
               <span class="toggle-track" aria-hidden="true"><span class="toggle-dot"></span></span>
@@ -184,7 +196,7 @@
             <p class="kicker" data-i18n="cardKicker">EPUB optimizer · macOS, Windows &amp; Linux</p>
             <h2 id="project-heading" class="project-title">Nuflow</h2>
             <p class="project-tagline" data-i18n="projectTitle">Keep the story.<br>Lose the weight.</p>
-            <p data-i18n="projectBody">Nuflow is a desktop app for macOS, Windows, and Linux that batch-optimizes EPUBs: convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.</p>
+            <p data-i18n="projectBody">Nuflow is a desktop app for macOS, Windows, and Linux that batch-optimizes EPUBs: drop files or folders onto the queue, convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.</p>
             <div class="feature-grid">
               <div class="feature"><strong data-i18n="featureFormats">Three image formats</strong><span data-i18n="featureFormatsBody">Convert to WebP, JPEG, or PNG.</span></div>
               <div class="feature"><strong data-i18n="featureFlow">Reader-ready cleanup</strong><span data-i18n="featureFlowBody">Clean fonts, XHTML, and reflow-breaking CSS.</span></div>
@@ -200,7 +212,7 @@
               <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="userGuide">User Guide →</a>
             </div>
           </div>
-          <aside class="project-aside" aria-label="Nuflow project details">
+          <aside class="project-aside" aria-label="Nuflow project details" data-i18n-aria="ariaNuflowDetails">
             <div class="aside-top"><span data-i18n="asideLabel">Project mark</span><span>NU—01</span></div>
             <div>
               <div class="app-icon"><img src="./assets/icon_lineart_squircle.png" alt="Nuflow app icon" width="512" height="512" loading="lazy"></div>
@@ -239,6 +251,7 @@
                 </a>
               </div>
             </div>
+            <p class="release-links"><a href="https://github.com/RustedNewfie/Nuflow/releases/latest" target="_blank" rel="noreferrer" data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums →</a></p>
             <div class="stats">
               <div class="stat"><strong data-project-version="nuflow">0.10.3</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
@@ -249,7 +262,7 @@
                 <div class="section-label project-section-label"><span data-i18n="nufolioProjectLabel">02 / Nufolio</span></div>
         <article class="project-card">
           <div class="project-copy">
-            <p class="kicker" data-i18n="nufolioKicker">EPUB metadata &amp; cover editor · macOS, Linux &amp; Windows</p>
+            <p class="kicker" data-i18n="nufolioKicker">EPUB metadata &amp; cover editor · macOS, Windows &amp; Linux</p>
             <h2 id="nufolio-heading" class="project-title">Nufolio</h2>
             <p class="project-tagline" data-i18n="nufolioTitle">Every book,<br>beautifully catalogued.</p>
             <p data-i18n="nufolioBody">Nufolio is a desktop companion to Nuflow for editing EPUB 2 and EPUB 3 metadata and covers. Update book details, preview the OPF, and manage cover images while preserving the EPUB structure.</p>
@@ -268,7 +281,7 @@
               <a class="button-link secondary" href="https://github.com/RustedNewfie/Nufolio/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="nufolioGuide">User Guide →</a>
             </div>
           </div>
-          <aside class="project-aside" aria-label="Nufolio project details">
+          <aside class="project-aside" aria-label="Nufolio project details" data-i18n-aria="ariaNufolioDetails">
             <div class="aside-top"><span data-i18n="nufolioMark">Project mark</span><span>NU—02</span></div>
             <div>
               <div class="app-icon"><img src="./assets/nufolio-icon.png" alt="Nufolio Newfoundland dog and book icon" width="512" height="512" loading="lazy"></div>
@@ -307,6 +320,7 @@
                 </a>
               </div>
             </div>
+            <p class="release-links"><a href="https://github.com/RustedNewfie/Nufolio/releases/latest" target="_blank" rel="noreferrer" data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums →</a></p>
             <div class="stats">
               <div class="stat"><strong data-project-version="nufolio">0.0.3</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
@@ -322,20 +336,19 @@
           <h2 id="developer-heading"><span class="dev-name">RustedNewfie</span></h2>
           <p data-i18n="developerBio">Independent maker building useful, carefully crafted software. Nuflow and Nufolio are open-source desktop apps written in Rust.</p>
         </div>
-        <nav class="dev-links" aria-label="Developer links">
+        <nav class="dev-links" aria-label="Developer links" data-i18n-aria="ariaDeveloperLinks">
           <a href="https://github.com/RustedNewfie" target="_blank" rel="noreferrer">GitHub →</a>
-          <a href="https://RustedNewfie.github.io" target="_blank" rel="noreferrer" data-i18n="website">Website →</a>
           <a href="mailto:RustedNewfie@iCloud.com" data-i18n="contact">Email →</a>
         </nav>
       </section>
     </main>
 
-    <footer class="footer"><span data-i18n="footerLeft">Made with care for the books you carry.</span><span>© <span id="year"></span> RustedNewfie · <span data-i18n="footerRight">Open source, always.</span></span></footer>
+    <footer class="footer"><span data-i18n="footerLeft">Made with care for the books you carry.</span><span>© <span id="year"></span> RustedNewfie · <span data-i18n="footerRight">Open source, always.</span> · <span data-i18n="analyticsNote">Anonymous visit statistics via GoatCounter.</span></span></footer>
   </div>
   <script>
     const translations = {
       en: {
-        themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "Independent open-source projects",
+        skipLink: "Skip to content", ariaDisplaySettings: "Display settings", ariaNuflowDetails: "Nuflow project details", ariaNufolioDetails: "Nufolio project details", ariaDeveloperLinks: "Developer links", releaseNotes: "Release notes &amp; SHA-256 checksums →", analyticsNote: "Anonymous visit statistics via GoatCounter.", recommended: "Recommended for your system", themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "Independent open-source projects",
         tagline: "Independent software for better digital books.", viewProject: "Explore the project", readme: "Read the README →", userGuide: "User Guide →",
         downloadsHeading: "Download", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64", downloadLinuxHeading: "Linux · AppImage",
         downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
@@ -343,11 +356,11 @@
         downloadWindowsPortable: "↓ Portable (.zip)", downloadWindowsPortableDetail: "No installation required",
         downloadLinuxX64: "↓ x86_64", downloadLinuxArm: "↓ ARM64", downloadLinuxAppImage: "AppImage · Ubuntu 22.04+",
         projectLabel: "01 / Nuflow", cardKicker: "EPUB optimizer · macOS, Windows &amp; Linux", projectTitle: "Keep the story.<br>Lose the weight.",
-        projectBody: "Nuflow is a desktop app for macOS, Windows, and Linux that batch-optimizes EPUBs: convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.",
+        projectBody: "Nuflow is a desktop app for macOS, Windows, and Linux that batch-optimizes EPUBs: drop files or folders onto the queue, convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.",
         featureFormats: "Three image formats", featureFormatsBody: "Convert to WebP, JPEG, or PNG.", featureFlow: "Reader-ready cleanup", featureFlowBody: "Clean fonts, XHTML, and reflow-breaking CSS.",
         featureSafe: "Preview & validate", featureSafeBody: "Review savings and copy the compact conversion log.", featureOpen: "Made to be open", featureOpenBody: "Free and open source under the MIT license.",
         asideLabel: "Project mark", iconCaption: "The Newfoundland, helping books breathe.", version: "Version", languages: "Languages", license: "License",
-        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "EPUB metadata &amp; cover editor · macOS, Linux &amp; Windows", nufolioTitle: "Every book,<br>beautifully catalogued.",
+        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "EPUB metadata &amp; cover editor · macOS, Windows &amp; Linux", nufolioTitle: "Every book,<br>beautifully catalogued.",
         nufolioBody: "Nufolio is a desktop companion to Nuflow for editing EPUB 2 and EPUB 3 metadata and covers. Update book details, preview the OPF, and manage cover images while preserving the EPUB structure.",
         nufolioMetadata: "EPUB 2 &amp; 3 metadata", nufolioMetadataBody: "Edit book details with Sigil-compatible semantics.",
         nufolioCovers: "Cover &amp; image manager", nufolioCoversBody: "Preview, replace, add, or remove EPUB images.",
@@ -357,10 +370,10 @@
         nufolioMark: "Project mark", nufolioIconCaption: "A thoughtful home for every book.",
         nufolioDownloads: "Download",
         developerLabel: "03 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow and Nufolio are open-source desktop apps written in Rust.",
-        website: "Website →", contact: "Email →", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
+        contact: "Email →", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
       },
       pl: {
-        themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależne projekty open source",
+        skipLink: "Przejdź do treści", ariaDisplaySettings: "Ustawienia wyświetlania", ariaNuflowDetails: "Szczegóły projektu Nuflow", ariaNufolioDetails: "Szczegóły projektu Nufolio", ariaDeveloperLinks: "Linki twórcy", releaseNotes: "Informacje o wydaniu i sumy SHA-256 →", analyticsNote: "Anonimowe statystyki odwiedzin przez GoatCounter.", recommended: "Polecane dla Twojego systemu", themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależne projekty open source",
         tagline: "Niezależne oprogramowanie dla lepszych książek cyfrowych.", viewProject: "Poznaj projekt", readme: "Przeczytaj README →", userGuide: "Podręcznik użytkownika →",
         downloadsHeading: "Pobierz", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64", downloadLinuxHeading: "Linux · AppImage",
         downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
@@ -368,11 +381,11 @@
         downloadWindowsPortable: "↓ Wersja portable (.zip)", downloadWindowsPortableDetail: "Bez instalacji",
         downloadLinuxX64: "↓ x86_64", downloadLinuxArm: "↓ ARM64", downloadLinuxAppImage: "AppImage · Ubuntu 22.04+",
         projectLabel: "01 / Nuflow", cardKicker: "Optymalizator EPUB · macOS, Windows i Linux", projectTitle: "Zachowaj historię.<br>Pozbądź się zbędnych megabajtów.",
-        projectBody: "Nuflow to aplikacja na macOS, Windows i Linux do optymalizacji EPUB-ów: konwertuje i zmniejsza obrazy, usuwa osadzone czcionki, porządkuje XHTML i CSS utrudniający zmianę układu, a następnie sprawdza wynik. Przed zapisem pokazuje oszczędności i statystyki; oryginały pozostają nietknięte.",
+        projectBody: "Nuflow to aplikacja na macOS, Windows i Linux do wsadowej optymalizacji EPUB-ów: upuść pliki lub foldery na kolejkę, konwertuj i zmniejszaj obrazy, usuwaj osadzone czcionki, porządkuj XHTML i CSS utrudniający zmianę układu, a wynik zostanie sprawdzony. Przed zapisem pokazuje oszczędności i statystyki; oryginały pozostają nietknięte.",
         featureFormats: "Trzy formaty obrazów", featureFormatsBody: "Konwersja do WebP, JPEG lub PNG.", featureFlow: "Porządkowanie dla czytników", featureFlowBody: "Czyści czcionki, XHTML i CSS utrudniający zmianę układu.",
         featureSafe: "Podgląd i walidacja", featureSafeBody: "Sprawdź oszczędności i skopiuj zwięzły raport konwersji.", featureOpen: "Projekt open source", featureOpenBody: "Darmowe oprogramowanie na licencji MIT.",
         asideLabel: "Znak projektu", iconCaption: "Nowofundland pomaga książkom złapać oddech.", version: "Wersja", languages: "Języki", license: "Licencja",
-        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "Edytor metadanych i okładek EPUB · macOS, Linux i Windows", nufolioTitle: "Każda książka<br>pięknie skatalogowana.",
+        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "Edytor metadanych i okładek EPUB · macOS, Windows i Linux", nufolioTitle: "Każda książka<br>pięknie skatalogowana.",
         nufolioBody: "Nufolio to aplikacja towarzysząca Nuflow, służąca do edycji metadanych i okładek EPUB 2 oraz EPUB 3. Umożliwia aktualizację informacji o książce, podgląd OPF i zarządzanie obrazami okładek z zachowaniem struktury EPUB.",
         nufolioMetadata: "Metadane EPUB 2 i 3", nufolioMetadataBody: "Edytuj informacje o książce zgodnie z semantyką Sigil.",
         nufolioCovers: "Okładki i obrazy", nufolioCoversBody: "Przeglądaj, zmieniaj, dodawaj i usuwaj obrazy EPUB.",
@@ -382,7 +395,7 @@
         nufolioMark: "Znak projektu", nufolioIconCaption: "Dopracowany dom dla każdej książki.",
         nufolioDownloads: "Pobierz",
         developerLabel: "03 / Twórca", developerBio: "Niezależny twórca przydatnego i dopracowanego oprogramowania. Nuflow i Nufolio to otwarte aplikacje desktopowe napisane w Rust.",
-        website: "Strona →", contact: "E-mail →", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
+        contact: "E-mail →", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
       }
     };
     const body = document.body;
@@ -398,10 +411,17 @@
         const value = translations[next][element.dataset.i18n];
         if (value !== undefined) element.innerHTML = value;
       });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const value = translations[next][element.dataset.i18nAria];
+        if (value !== undefined) element.setAttribute("aria-label", value);
+      });
+      document.querySelectorAll(".download-link.recommended").forEach((element) => {
+        element.dataset.recommendedLabel = translations[next].recommended;
+      });
       languageButton.setAttribute("aria-label", next === "en" ? "Switch language to Polish" : "Zmień język na angielski");
       languageButton.lang = next;
       if (persist) {
-        try { localStorage.setItem("nuflow-language", next); } catch {}
+        try { localStorage.setItem("rustednewfie-language", next); } catch {}
       }
     };
     const setTheme = (next) => {
@@ -411,15 +431,40 @@
       themeButton.setAttribute("aria-label", isColor ? (language === "en" ? "Switch to E-Ink theme" : "Włącz motyw E-Ink") : (language === "en" ? "Switch to color theme" : "Włącz motyw kolorowy"));
       document.getElementById("theme-name").textContent = translations[language][isColor ? "themeColor" : "themeEink"];
       document.querySelector('meta[name="theme-color"]').content = isColor ? "#edf4ef" : "#ffffff";
-      try { localStorage.setItem("nuflow-theme", next); } catch {}
+      try { localStorage.setItem("rustednewfie-theme", next); } catch {}
     };
+    const markRecommended = (key) => {
+      if (!key) return;
+      document.querySelectorAll(`.download-link[data-download="${key}"]`).forEach((element) => {
+        element.classList.add("recommended");
+        element.dataset.recommendedLabel = translations[language].recommended;
+      });
+    };
+    const detectDownload = async () => {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.userAgentData?.platform || navigator.platform || "";
+      if (/Win/i.test(platform) || /Windows/i.test(ua)) return "windows-setup";
+      if (/Linux/i.test(platform) && !/Android/i.test(ua)) {
+        return /aarch64|arm64/i.test(ua) ? "linux-aarch64" : "linux-x86_64";
+      }
+      if (/Mac/i.test(platform) || /Macintosh/i.test(ua)) {
+        try {
+          const hints = await navigator.userAgentData?.getHighEntropyValues(["architecture"]);
+          if (hints?.architecture === "arm") return "apple-silicon";
+          if (hints?.architecture === "x86") return "intel";
+        } catch {}
+        return "universal";
+      }
+      return null;
+    };
+    detectDownload().then(markRecommended);
     themeButton.addEventListener("click", () => setTheme(body.dataset.theme === "color" ? "eink" : "color"));
     languageButton.addEventListener("click", () => setLanguage(language === "en" ? "pl" : "en"));
     document.getElementById("year").textContent = new Date().getFullYear();
     setLanguage(language, false);
     try {
-      const savedLanguage = localStorage.getItem("nuflow-language");
-      const savedTheme = localStorage.getItem("nuflow-theme");
+      const savedLanguage = localStorage.getItem("rustednewfie-language") || localStorage.getItem("nuflow-language");
+      const savedTheme = localStorage.getItem("rustednewfie-theme") || localStorage.getItem("nuflow-theme");
       if (savedLanguage === "pl" || savedLanguage === "en") setLanguage(savedLanguage, false);
       if (savedTheme === "color") setTheme("color");
     } catch {}
