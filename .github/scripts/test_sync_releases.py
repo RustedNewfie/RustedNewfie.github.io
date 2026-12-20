@@ -45,12 +45,8 @@ class ReleaseSyncTests(unittest.TestCase):
         updated = SYNC.update_page(self.page, releases())
         for slug, version in (("nuflow", "0.10.4"), ("nufolio", "0.0.4")):
             project = SYNC.PROJECTS[slug]
-            self.assertIn(
-                f'{project["heading_key"]}: "Download · v{version}"', updated
-            )
-            self.assertIn(
-                f'{project["heading_key"]}: "Pobierz · v{version}"', updated
-            )
+            self.assertNotIn(f"Download · v{version}", updated)
+            self.assertNotIn(f"Pobierz · v{version}", updated)
             self.assertIn(
                 f'<strong data-project-version="{slug}">{version}</strong>',
                 updated,

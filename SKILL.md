@@ -18,7 +18,7 @@ frontend build, or server-side runtime.
   release download buttons, and GoatCounter integration.
 - `assets/icon_lineart_squircle.png` and `assets/nufolio-icon.png` are the Nuflow and Nufolio project icons.
 - `.github/scripts/sync-releases.py` reads the latest stable Nuflow and
-  Nufolio releases and updates both version labels and installer links.
+  Nufolio releases and updates both version stats and installer links.
 - `.github/scripts/test_sync_releases.py` verifies synchronization behavior.
 - `.github/workflows/sync-releases.yml` runs synchronization every six
   hours and supports manual runs.
@@ -41,7 +41,7 @@ frontend build, or server-side runtime.
 - Do not display GoatCounter or other analytics data on the public page.
 - Keep the canonical link, favicon, and Open Graph/Twitter meta in the page head; the static HTML fallback text must match the English translations, since crawlers see it before JavaScript runs.
 - Do not commit secrets or tracking credentials.
-- Keep Nuflow's links and visible version synced with its latest stable release; keep Nufolio's card synced with its latest published release.
+- Keep both projects' links and version stats synced with their latest stable releases. The version appears once per card, in the stats row; download headings carry no version.
 
 ## Page maintenance
 

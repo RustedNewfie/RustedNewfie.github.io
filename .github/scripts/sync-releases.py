@@ -22,14 +22,10 @@ PROJECTS = {
     "nuflow": {
         "name": "Nuflow",
         "repository": "RustedNewfie/Nuflow",
-        "heading_id": "downloads-heading",
-        "heading_key": "downloadsHeading",
     },
     "nufolio": {
         "name": "Nufolio",
         "repository": "RustedNewfie/Nufolio",
-        "heading_id": "nufolio-downloads-heading",
-        "heading_key": "nufolioDownloads",
     },
 }
 VERSION_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
@@ -72,28 +68,11 @@ def release_downloads(project, release):
 def update_project(html, slug, project, release):
     version, downloads = release_downloads(project, release)
     updated = re.sub(
-        rf'(<h2 class="downloads-heading" id="{project["heading_id"]}" '
-        rf'data-i18n="{project["heading_key"]}">[^<]* · v?)\d+\.\d+\.\d+(</h2>)',
-        rf"\g<1>{version}\g<2>",
-        html,
-    )
-    updated = re.sub(
         rf'(<div class="stat"><strong data-project-version="{slug}">)'
         r'\d+\.\d+\.\d+(</strong><span data-i18n="version">)',
         rf"\g<1>{version}\g<2>",
-        updated,
+        html,
     )
-    updated, heading_replacements = re.subn(
-        rf'({project["heading_key"]}: "(?:Download|Pobierz) · v?)'
-        r'\d+\.\d+\.\d+(")',
-        rf"\g<1>{version}\g<2>",
-        updated,
-    )
-    if heading_replacements != 2:
-        raise ValueError(
-            f"Expected English and Polish {project['name']} download "
-            f"headings; found {heading_replacements}."
-        )
     for key, (_, url) in downloads.items():
         pattern = re.compile(
             rf'(<a class="download-link" data-project="{slug}" '
@@ -105,14 +84,10 @@ def update_project(html, slug, project, release):
                 f"Expected exactly one {project['name']} {key} download "
                 f"link; found {replacements}."
             )
-    required = (
-        f'{project["heading_key"]}: "Download · v{version}"',
-        f'{project["heading_key"]}: "Pobierz · v{version}"',
-        f'<strong data-project-version="{slug}">{version}</strong>',
-    )
+    required = (f'<strong data-project-version="{slug}">{version}</strong>',)
     if any(marker not in updated for marker in required):
         raise ValueError(
-            f"Could not update every {project['name']} version label."
+            f"Could not update the {project['name']} version stat."
         )
     return updated
 
