@@ -1,5 +1,17 @@
 # RustedNewfie Profile Site
 
+<p align="center">
+  <img src="assets/banner.png" alt="RustedNewfie banner" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/RustedNewfie/Nuflow"><b>Nuflow</b></a> · <a href="https://github.com/RustedNewfie/Nufolio"><b>Nufolio</b></a> · <a href="https://rustednewfie.github.io/">Website</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/RustedNewfie/RustedNewfie.github.io/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RustedNewfie/RustedNewfie.github.io/ci.yml?style=flat-square&label=CI&color=black" alt="CI"></a> <a href="https://rustednewfie.github.io/"><img src="https://img.shields.io/badge/GitHub%20Pages-live-black?style=flat-square" alt="GitHub Pages"></a>
+</p>
+
 This repository contains the one-page portfolio published as a GitHub Pages site at
 <https://rustednewfie.github.io/>.
 
