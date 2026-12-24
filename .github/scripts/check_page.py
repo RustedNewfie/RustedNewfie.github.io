@@ -13,7 +13,7 @@ DOWNLOAD_KEYS = {
     "apple-silicon", "intel", "universal", "windows-setup",
     "windows-portable", "linux-x86_64", "linux-aarch64",
 }
-PROJECTS = {"nuflow": "Nuflow", "nufolio": "Nufolio"}
+PROJECTS = {"nuflow": "Nuflow", "nufolio": "Nufolio", "nuframe": "Nuframe"}
 
 
 def translations(html, lang):

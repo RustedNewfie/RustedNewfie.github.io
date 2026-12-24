@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update the profile page's Nuflow and Nufolio links from GitHub Releases."""
+"""Update the profile page's Nuflow, Nufolio and Nuframe links from GitHub Releases."""
 
 import re
 import sys
@@ -26,6 +26,10 @@ PROJECTS = {
     "nufolio": {
         "name": "Nufolio",
         "repository": "RustedNewfie/Nufolio",
+    },
+    "nuframe": {
+        "name": "Nuframe",
+        "repository": "RustedNewfie/Nuframe",
     },
 }
 VERSION_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
@@ -93,7 +97,7 @@ def update_project(html, slug, project, release):
 
 
 def update_page(html, releases):
-    # Validate and apply both projects before returning, so a broken
+    # Validate and apply all projects before returning, so a broken
     # release for one project never publishes a half-updated page.
     updated = html
     for slug, project in PROJECTS.items():
@@ -163,7 +167,7 @@ def main():
             print("The page already points to the latest releases.")
             return
         PAGE.write_text(updated, encoding="utf-8")
-        print("Updated Nuflow and Nufolio versions and download links.")
+        print("Updated Nuflow, Nufolio and Nuframe versions and download links.")
     except (OSError, ValueError, KeyError, TimeoutError) as error:
         print(f"Release sync failed: {error}", file=sys.stderr)
         raise SystemExit(1) from error
