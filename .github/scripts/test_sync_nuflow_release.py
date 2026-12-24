@@ -37,7 +37,7 @@ class ReleaseSyncTests(unittest.TestCase):
         self.assertIn("Download · v0.10.4", updated)
         self.assertIn("Pobierz · v0.10.4", updated)
         self.assertIn('<strong data-project-version="nuflow">0.10.4</strong>', updated)
-        self.assertIn('<div class="stat"><strong>0.0.3</strong>', updated)
+        self.assertIn('<div class="stat"><strong>0.0.6</strong>', updated)
         for key, suffix in SYNC.DOWNLOADS.items():
             self.assertIn(
                 f'data-download="{key}" href="https://github.com/RustedNewfie/'
