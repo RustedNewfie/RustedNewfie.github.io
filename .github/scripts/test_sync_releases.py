@@ -30,10 +30,11 @@ def release(slug, version):
     }
 
 
-def releases(nuflow="0.10.4", nufolio="0.0.4"):
+def releases(nuflow="0.10.4", nufolio="0.0.4", nuframe="0.0.3"):
     return {
         "nuflow": release("nuflow", nuflow),
         "nufolio": release("nufolio", nufolio),
+        "nuframe": release("nuframe", nuframe),
     }
 
 
@@ -41,9 +42,9 @@ class ReleaseSyncTests(unittest.TestCase):
     def setUp(self):
         self.page = Path("index.html").read_text(encoding="utf-8")
 
-    def test_updates_both_projects(self):
+    def test_updates_all_projects(self):
         updated = SYNC.update_page(self.page, releases())
-        for slug, version in (("nuflow", "0.10.4"), ("nufolio", "0.0.4")):
+        for slug, version in (("nuflow", "0.10.4"), ("nufolio", "0.0.4"), ("nuframe", "0.0.3")):
             project = SYNC.PROJECTS[slug]
             self.assertNotIn(f"Download · v{version}", updated)
             self.assertNotIn(f"Pobierz · v{version}", updated)
@@ -60,7 +61,7 @@ class ReleaseSyncTests(unittest.TestCase):
                     updated,
                 )
 
-    def test_missing_asset_in_either_project_fails(self):
+    def test_missing_asset_in_any_project_fails(self):
         for slug in SYNC.PROJECTS:
             invalid = releases()
             invalid[slug]["assets"].pop()

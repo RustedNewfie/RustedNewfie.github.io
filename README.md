@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RustedNewfie/Nuflow"><b>Nuflow</b></a> · <a href="https://github.com/RustedNewfie/Nufolio"><b>Nufolio</b></a> · <a href="https://rustednewfie.github.io/">Website</a>
+  <a href="https://github.com/RustedNewfie/Nuflow"><b>Nuflow</b></a> · <a href="https://github.com/RustedNewfie/Nufolio"><b>Nufolio</b></a> · <a href="https://github.com/RustedNewfie/Nuframe"><b>Nuframe</b></a> · <a href="https://rustednewfie.github.io/">Website</a>
 </p>
 
 <p align="center">
@@ -15,9 +15,10 @@
 This repository contains the one-page portfolio published as a GitHub Pages site at
 <https://rustednewfie.github.io/>.
 
-The page presents two open-source EPUB tools:
-[Nuflow](https://github.com/RustedNewfie/Nuflow), an EPUB optimizer, and
-[Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor.
+The page presents three open-source tools for digital books and comics:
+[Nuflow](https://github.com/RustedNewfie/Nuflow), an EPUB optimizer,
+[Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor, and
+[Nuframe](https://github.com/RustedNewfie/Nuframe), a CBR/CBZ comic optimizer.
 It provides direct downloads for currently published macOS, Windows, and Linux builds.
 
 ## Features
@@ -30,7 +31,7 @@ It provides direct downloads for currently published macOS, Windows, and Linux b
 - Direct macOS Apple Silicon, Intel, and Universal downloads
 - Windows x64 installer and portable downloads
 - Linux x86_64 and ARM64 AppImage downloads
-- Separate project cards, icons, repository links, and release downloads for Nuflow and Nufolio
+- Separate project cards, icons, repository links, and release downloads for Nuflow, Nufolio, and Nuframe
 - Recommended download highlighted for the visitor's operating system
 - Automated visitor analytics through GoatCounter (noted in the footer)
 - Automated release synchronization through GitHub Actions
@@ -45,6 +46,7 @@ sitemap.xml
 assets/
   icon_lineart_squircle.png / .webp
   nufolio-icon.png / .webp
+  nuframe-icon.png / .webp
   og-image.png (1200x630 social preview)
 .github/
   scripts/
@@ -82,11 +84,11 @@ python3 .github/scripts/test_sync_releases.py
 python3 .github/scripts/sync-releases.py
 ```
 
-The live sync script reads the latest stable Nuflow and Nufolio releases and
+The live sync script reads the latest stable Nuflow, Nufolio, and Nuframe releases and
 verifies that all seven supported assets exist for each project before
 changing `index.html`: Apple Silicon, Intel, Universal, Windows setup,
 Windows portable, and Linux x86_64 and ARM64 AppImages. Synchronization is
-atomic: if either release is incomplete, the page is left unchanged.
+atomic: if any release is incomplete, the page is left unchanged.
 
 ## Automatic release updates
 
@@ -94,8 +96,8 @@ The `Sync release links` GitHub Actions workflow:
 
 - runs every six hours
 - can be run manually from Actions
-- reads the latest stable Nuflow and Nufolio releases
-- updates both version stats and download URLs in `index.html`
+- reads the latest stable Nuflow, Nufolio, and Nuframe releases
+- updates all version stats and download URLs in `index.html`
 - creates a commit only when the page changes
 - runs the Python regression tests before synchronization
 
