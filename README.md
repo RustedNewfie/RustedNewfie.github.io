@@ -18,7 +18,7 @@ This repository contains the one-page portfolio published as a GitHub Pages site
 The page presents three open-source tools for digital books and comics:
 [Nuflow](https://github.com/RustedNewfie/Nuflow), an EPUB optimizer,
 [Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor, and
-[Nuframe](https://github.com/RustedNewfie/Nuframe), a CBR/CBZ comic optimizer.
+[Nuframe](https://github.com/RustedNewfie/Nuframe), a comic optimizer for CBZ, CBR, CB7 and CBT archives.
 It provides direct downloads for currently published macOS, Windows, and Linux builds.
 
 ## Features
