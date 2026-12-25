@@ -44,9 +44,19 @@
       --radius: 0px;
       --display: Georgia, "Times New Roman", serif;
       --body: Georgia, "Times New Roman", serif;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-morph: cubic-bezier(0.19, 1, 0.22, 1);
+      --pluck-ease: linear(
+        0, 0.157, 0.424, 0.741, 1.051, 1.304, 1.471, 1.536, 1.506, 1.401, 1.247,
+        1.078, 0.923, 0.804, 0.734, 0.718, 0.749, 0.815, 0.9, 0.989, 1.065, 1.119,
+        1.146, 1.146, 1.122, 1.083, 1.036, 0.991, 0.954, 0.931, 0.922, 0.926,
+        0.942, 0.965, 0.989, 1.012, 1
+      );
+      scrollbar-color: #262626 #ffffff;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
     body {
       min-width: 320px;
       margin: 0;
@@ -55,94 +65,214 @@
       font-family: var(--body);
       font-size: 14px;
       line-height: 1.65;
-      transition: background .3s ease, color .3s ease;
+      transition: background-color 260ms var(--ease-out), color 260ms var(--ease-out);
     }
     body[data-theme="color"] {
       color-scheme: light;
       --paper: #edf4ef;
       --surface: #fbfcf8;
       --ink: #20352f;
-      --muted: #62756d;
-      --line: #c9d9cf;
-      --accent: #d65b43;
+      --muted: #485d55;
+      --line: #c2d4c8;
+      --accent: #b53f29;
       --accent-ink: #fffaf3;
       --soft: #dcebe1;
       --chip: #e4efe7;
       --shadow: 0 18px 48px rgba(32, 53, 47, .09);
       --radius: 22px;
       --display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-      --body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-image: radial-gradient(ellipse at 10% 12%, rgba(244, 194, 139, .18), transparent 34%), radial-gradient(ellipse at 92% 38%, rgba(150, 195, 168, .17), transparent 35%);
+      scrollbar-color: #485d55 #edf4ef;
     }
     a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    a:hover { color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) {
+      a:hover { color: var(--accent); }
+    }
     button { font: inherit; }
     .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
     .topbar { position: absolute; top: 0; right: 0; display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 0; }
     .control {
       display: inline-flex; gap: 8px; align-items: center; justify-content: center;
-      min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: var(--radius);
-      color: var(--ink); background: var(--surface); cursor: pointer; transition: .2s ease;
+      min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius);
+      color: var(--ink); background: var(--surface); cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-morph);
     }
-    .control:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .control:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .control-label { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-    .toggle-track { width: 30px; height: 16px; border: 1px solid var(--line); border-radius: 20px; padding: 2px; }
-    .toggle-dot { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); transition: transform .2s ease; }
-    body[data-theme="color"] .toggle-dot { transform: translateX(14px); }
-    .lang-control { min-width: 84px; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    @media (hover: hover) and (pointer: fine) {
+      .control:hover { border-color: var(--accent); background: var(--soft); }
+    }
+    .control:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; transition-duration: 0ms; }
+    .control-label { color: var(--muted); font-size: 12px; }
+    .toggle-track { display: inline-flex; align-items: center; width: 32px; height: 18px; border: 1px solid var(--line); border-radius: 0px; padding: 2px; background: var(--paper); transition: border-radius 200ms var(--ease-out), border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); }
+    body[data-theme="color"] .toggle-track { border-radius: 999px; }
+    .toggle-thumb { display: block; width: 12px; height: 12px; border-radius: 0px; background: var(--accent); transition: transform 200ms var(--ease-morph), border-radius 200ms var(--ease-out), background-color 160ms var(--ease-out); }
+    body[data-theme="color"] .toggle-thumb { transform: translateX(14px); border-radius: 50%; }
+    /* TextSwap label adapted from microinteractions.dev: keeps toggle width steady across languages and themes. */
+    .swap-labels { display: inline-grid; align-items: center; overflow: hidden; }
+    .swap-layer {
+      grid-area: 1 / 1;
+      text-align: center;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .theme-swap[data-state="eink"] .swap-color,
+    .theme-swap[data-state="color"] .swap-eink {
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
+    }
+    .theme-swap[data-state="eink"] .swap-eink,
+    .theme-swap[data-state="color"] .swap-color {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body[data-theme="eink"] .swap-layer { transition: opacity 120ms linear; transform: none; }
+    .lang-control { min-width: 84px; font-size: 12px; font-weight: 700; gap: 6px; }
+    .lang-option { opacity: .62; transition: opacity 160ms var(--ease-out); }
+    .lang-option[data-active="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+    .lang-sep { color: var(--muted); font-weight: 400; }
     .hero { text-align: center; padding: 34px 0 20px; }
-    .hero-topline { position: relative; display: flex; align-items: center; justify-content: center; min-height: 40px; }
-    .kicker { margin: 0 0 12px; color: var(--muted); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+    .hero-topline { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; }
+    .kicker { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.4; }
     .hero-topline .kicker { margin: 0; }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 5px; font: 500 clamp(54px, 9vw, 92px)/.98 var(--display); letter-spacing: -.055em; }
-    .tagline { max-width: 650px; margin: 18px auto 24px; color: var(--muted); font: 400 clamp(18px, 2.4vw, 23px)/1.45 var(--display); }
+    h1 { margin-bottom: 5px; font: 500 clamp(54px, 9vw, 92px)/.98 var(--display); letter-spacing: -.045em; text-wrap: balance; }
+    .tagline { max-width: 650px; margin: 16px auto 24px; color: var(--muted); font: 400 clamp(18px, 2.4vw, 23px)/1.45 var(--display); text-wrap: balance; }
     .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-    .button-link { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 18px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700; text-decoration: none; transition: .2s ease; }
-    .button-link:hover { color: var(--accent-ink); filter: brightness(1.09); transform: translateY(-2px); }
+    .button-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 0 18px; border: 1px solid var(--accent); border-radius: var(--radius);
+      background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 700; text-decoration: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-morph);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .button-link:hover { color: var(--accent-ink); background: var(--ink); border-color: var(--ink); }
+      body[data-theme="eink"] .button-link:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+    }
     .button-link.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-    .button-link.secondary:hover { border-color: var(--accent); color: var(--accent); }
-    .button-link svg { width: 16px; height: 16px; }
-    .downloads { width: 100%; max-width: 760px; margin: 0 auto; padding: 12px; border: 1px solid var(--line); background: var(--surface); }
-    .downloads-heading { margin: 0 0 12px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .downloads-platform { margin: 12px 0 7px; font-size: 10px; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+    @media (hover: hover) and (pointer: fine) {
+      .button-link.secondary:hover { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+      body[data-theme="eink"] .button-link.secondary:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    }
+    .button-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+    /* ChevronMorph indicator adapted from microinteractions.dev */
+    .morph-icon { width: 16px; height: 16px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .morph-chevron { transition: transform 190ms var(--ease-morph); }
+    .morph-stem { opacity: 0; transform: scaleX(0.45); transform-box: fill-box; transform-origin: left center; transition: opacity 190ms var(--ease-morph), transform 190ms var(--ease-morph); }
+    @media (hover: hover) and (pointer: fine) {
+      :is(.button-link, .pluck-link):hover .morph-chevron { transform: translateX(2px); }
+      :is(.button-link, .pluck-link):hover .morph-stem { opacity: 1; transform: scaleX(1); }
+    }
+    :is(.button-link, .pluck-link):is(:focus-visible, [data-touch-active]) .morph-chevron { transform: translateX(2px); transition-duration: 0ms; }
+    :is(.button-link, .pluck-link):is(:focus-visible, [data-touch-active]) .morph-stem { opacity: 1; transform: scaleX(1); transition-duration: 0ms; }
+    /* Download arrow icon with subtle downward settle */
+    .dl-icon { width: 13px; height: 13px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease-morph); }
+    @media (hover: hover) and (pointer: fine) {
+      .download-link:hover .dl-icon { transform: translateY(1.5px); }
+    }
+    .download-link:focus-visible .dl-icon { transform: translateY(1.5px); transition-duration: 0ms; }
+    @media (prefers-reduced-motion: no-preference) {
+      body[data-theme="color"] :is(.control, .button-link, .download-link):active { transform: scale(0.975); }
+    }
+    .downloads { width: 100%; max-width: 760px; margin: 0 auto; padding: 14px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .7); background: var(--surface); }
+    .downloads-heading { margin: 0 0 10px; font-size: 13px; font-weight: 700; text-align: left; }
+    .downloads-platform { margin: 12px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: left; }
     .windows-download-grid, .linux-download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .download-link { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 60px; padding: 9px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; text-decoration: none; transition: .2s ease; }
-    .download-link:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); transform: translateY(-1px); }
-    .download-link strong { font-size: 12px; }
-    .download-link span { font-size: 10px; opacity: .8; }
-    .section-label { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .download-link {
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px;
+      min-height: 60px; padding: 10px 12px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .45);
+      background: var(--surface); color: var(--ink); text-align: left; text-decoration: none;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-morph);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .download-link:hover { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+      .download-link:hover .download-meta { color: var(--accent-ink); opacity: .92; }
+    }
+    .download-link strong { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; line-height: 1.25; }
+    .download-meta { font-size: 11px; color: var(--muted); line-height: 1.25; }
+    .section-label { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; color: var(--muted); font-size: 13px; font-weight: 600; }
     .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
     .project-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
     .project-card + .project-card { margin-top: 18px; }
     .project-section-label { margin-top: 28px; }
-    .project-copy { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); }
+    .project-copy { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 40px); overflow-wrap: break-word; }
     .project-copy h2 { margin: 0 0 15px; font: 500 clamp(29px, 4vw, 43px)/1.12 var(--display); letter-spacing: -.03em; }
-    .project-copy > p { max-width: 620px; color: var(--muted); margin-bottom: 27px; }
-    .project-copy .project-title { margin-bottom: 2px; font-size: clamp(34px, 4.5vw, 48px); }
-    .project-copy .project-tagline { max-width: none; margin-bottom: 18px; color: var(--ink); font: 400 clamp(22px, 3vw, 32px)/1.2 var(--display); letter-spacing: -.02em; }
+    .project-copy > p { max-width: 620px; color: var(--muted); margin-bottom: 24px; }
+    .project-copy .project-title { margin-bottom: 4px; font-size: clamp(34px, 4.5vw, 48px); }
+    .project-copy .project-tagline { max-width: none; margin-bottom: 18px; color: var(--ink); font: 400 clamp(22px, 3vw, 32px)/1.2 var(--display); letter-spacing: -.02em; text-wrap: balance; }
     .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .feature { min-height: 76px; padding: 13px 14px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .65); background: var(--chip); }
-    .feature strong { display: block; margin-bottom: 3px; font-size: 12px; }
-    .feature span { color: var(--muted); font-size: 11px; line-height: 1.45; }
-    .project-copy .hero-links { padding-top: 22px; }
+    .feature strong { display: block; margin-bottom: 3px; font-size: 13px; }
+    .feature span { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .project-copy .hero-links { padding-top: 22px; margin-top: auto; }
     .project-aside { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; gap: 18px; padding: 28px 25px; border-left: 1px solid var(--line); background: var(--soft); text-align: center; }
-    .aside-top { align-self: stretch; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .aside-top { align-self: stretch; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
     .app-icon { display: grid; place-items: center; width: min(230px, 100%); aspect-ratio: 1; margin-inline: auto; overflow: hidden; padding: 8px; border: 1px solid var(--line); border-radius: calc(var(--radius) * .8); background: #ffffff; box-shadow: var(--shadow); }
     .app-icon picture { display: block; width: 100%; height: 100%; }
     .app-icon img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: calc(var(--radius) * .55); }
-    .icon-subcaption { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .icon-subcaption { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 0; padding-top: 19px; border-top: 1px solid var(--line); }
-    .stat strong { display: block; font: 500 21px/1.1 var(--display); }
-    .stat span { color: var(--muted); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .stat strong { display: block; font: 500 21px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 12px; }
     .dev-section { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; margin: 28px 0 38px; padding: clamp(22px, 4vw, 38px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
-    .dev-section h2 { margin: 0 0 7px; font: 500 30px/1.1 var(--display); }
-    .dev-section p { max-width: 620px; margin: 0; color: var(--muted); font-size: 12px; }
+    .dev-section h2 { margin: 0 0 8px; font: 500 30px/1.1 var(--display); }
+    .dev-section p { max-width: 620px; margin: 0; color: var(--muted); font-size: 13px; }
     .dev-name { color: var(--ink); font-weight: 700; }
-    .dev-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 18px; font-size: 12px; }
-    .footer { display: flex; justify-content: space-between; gap: 16px; padding: 17px 0 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .dev-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 14px; font-size: 13px; }
+    /* PluckedUnderline adapted from microinteractions.dev */
+    plucked-underline { display: contents; }
+    .pluck-link {
+      --pluck-x: 50%;
+      --pluck-duration: 720ms;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 4px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      max-width: 100%;
+      white-space: nowrap;
+      text-decoration: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 160ms var(--ease-out);
+    }
+    .pluck-string {
+      position: absolute;
+      bottom: 6px;
+      left: 4px;
+      width: calc(100% - 8px);
+      height: 12px;
+      overflow: visible;
+      pointer-events: none;
+      clip-path: inset(-4px calc(100% - var(--pluck-x)) -4px var(--pluck-x));
+      transition: clip-path 110ms var(--ease-out);
+    }
+    .pluck-string path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      transform-box: view-box;
+      transform-origin: 50% 50%;
+    }
+    .pluck-link[data-plucked] .pluck-string { clip-path: inset(-4px -1px); transition-duration: 140ms; }
+    .pluck-link[data-ringing] .pluck-string path { transform: scaleY(0.001); transition: transform var(--pluck-duration) var(--pluck-ease); }
+    body[data-theme="eink"] .pluck-link[data-ringing] .pluck-string path { transition-duration: 0ms; }
+    .pluck-link:focus-visible .pluck-string { clip-path: inset(-4px -1px); transition: none; }
+    .pluck-link:focus-visible .pluck-string path { transform: scaleY(0.001); transition: none; }
+    .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding: 17px 0 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; }
     @media (max-width: 760px) {
       .shell { width: min(100% - 32px, 560px); }
       .hero { padding: 25px 0 18px; }
@@ -157,19 +287,24 @@
     @media (max-width: 440px) {
       .shell { width: calc(100% - 24px); }
       .topbar { padding: 0; }
-      .control { min-height: 38px; padding: 0 10px; }
+      .control { min-height: 44px; padding: 0 10px; }
       .feature-grid { grid-template-columns: 1fr; }
       .download-grid { grid-template-columns: 1fr; }
       .feature { min-height: auto; }
-      .footer { flex-direction: column; gap: 5px; }
+      .footer { flex-direction: column; gap: 6px; }
     }
     .skip-link { position: absolute; left: -9999px; top: 0; padding: 10px 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); z-index: 10; }
     .skip-link:focus { left: 12px; top: 12px; }
     .download-link.recommended { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-    .download-link.recommended::after { content: attr(data-recommended-label); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-    .release-links { margin: 12px 0 0; font-size: 11px; text-align: left; }
+    .download-link.recommended::after { content: attr(data-recommended-label); margin-top: 2px; font-size: 11px; font-weight: 700; line-height: 1.25; overflow-wrap: break-word; color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) {
+      .download-link.recommended:hover::after { color: var(--accent-ink); }
+    }
+    .release-links { margin: 4px 0 0; align-self: flex-start; text-align: left; }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .swap-layer { transform: none !important; }
+      .pluck-string path { transform: scaleY(0.001) !important; transition: none !important; }
     }
   </style>
 </head>
@@ -183,10 +318,13 @@
           <header class="topbar" aria-label="Display settings" data-i18n-aria="ariaDisplaySettings">
             <button class="control" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to color theme">
               <span class="control-label" data-i18n="themeLabel">Theme</span>
-              <span class="toggle-track" aria-hidden="true"><span class="toggle-dot"></span></span>
-              <span id="theme-name" data-i18n="themeEink">E‑Ink</span>
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+              <span class="swap-labels theme-swap" id="theme-name" data-state="eink" aria-hidden="true">
+                <span class="swap-layer swap-eink" data-i18n="themeEink">E‑Ink</span>
+                <span class="swap-layer swap-color" data-i18n="themeColor">Color</span>
+              </span>
             </button>
-            <button class="control lang-control" id="language-toggle" type="button" aria-label="Switch language to Polish" lang="en">EN <span aria-hidden="true">↔</span> PL</button>
+            <button class="control lang-control" id="language-toggle" type="button" aria-label="Switch language to Polish" lang="en"><span class="lang-option" data-lang="en" data-active="true">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-option" data-lang="pl" data-active="false">PL</span></button>
           </header>
         </div>
         <h1 id="page-title">RustedNewfie</h1>
@@ -197,14 +335,14 @@
         <div class="section-label"><span data-i18n="projectLabel">01 / Nuflow</span></div>
         <article class="project-card">
           <div class="project-copy">
-            <p class="kicker" data-i18n="cardKicker">EPUB optimizer · macOS, Windows &amp; Linux</p>
+            <p class="kicker" data-i18n="cardKicker">EPUB optimizer for macOS, Windows, and Linux</p>
             <h2 id="project-heading" class="project-title">Nuflow</h2>
             <p class="project-tagline" data-i18n="projectTitle">Keep the story.<br>Lose the weight.</p>
             <p data-i18n="projectBody">Nuflow is a desktop app for macOS, Windows, and Linux that batch-optimizes EPUBs: drop files or folders onto the queue, convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.</p>
             <div class="feature-grid">
               <div class="feature"><strong data-i18n="featureFormats">Three image formats</strong><span data-i18n="featureFormatsBody">Convert to WebP, JPEG, or PNG.</span></div>
               <div class="feature"><strong data-i18n="featureFlow">Reader-ready cleanup</strong><span data-i18n="featureFlowBody">Clean fonts, XHTML, and reflow-breaking CSS.</span></div>
-              <div class="feature"><strong data-i18n="featureSafe">Preview & validate</strong><span data-i18n="featureSafeBody">Review savings and copy the compact conversion log.</span></div>
+              <div class="feature"><strong data-i18n="featureSafe">Preview &amp; validate</strong><span data-i18n="featureSafeBody">Review savings and copy the compact conversion log.</span></div>
               <div class="feature"><strong data-i18n="featureOpen">Made to be open</strong><span data-i18n="featureOpenBody">Free and open source under the MIT license.</span></div>
             </div>
             <div class="hero-links">
@@ -212,14 +350,14 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
                 <span data-i18n="viewProject">Explore the project</span>
               </a>
-              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow#readme" target="_blank" rel="noreferrer" data-i18n="readme">Read the README →</a>
-              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="userGuide">User Guide →</a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow#readme" target="_blank" rel="noreferrer"><span data-i18n="readme">Read the README</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflow/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer"><span data-i18n="userGuide">User Guide</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
             </div>
           </div>
           <aside class="project-aside" aria-label="Nuflow project details" data-i18n-aria="ariaNuflowDetails">
-            <div class="aside-top"><span data-i18n="asideLabel">Project mark</span><span>NU—01</span></div>
+            <div class="aside-top"><span data-i18n="asideLabel">Project mark</span><span>NU 01</span></div>
             <div>
-              <div class="app-icon"><picture><source type="image/webp" srcset="./assets/icon_lineart_squircle.webp"><img src="./assets/icon_lineart_squircle.png" alt="Nuflow app icon" width="512" height="512" loading="lazy"></picture></div>
+              <div class="app-icon"><picture><source type="image/webp" srcset="./assets/icon_lineart_squircle.webp"><img src="./assets/icon_lineart_squircle.png" alt="Nuflow app icon" width="512" height="512" loading="eager" fetchpriority="high"></picture></div>
               <p class="icon-subcaption" data-i18n="iconCaption">The Newfoundland, helping books breathe.</p>
             </div>
             <div class="downloads" aria-labelledby="downloads-heading">
@@ -227,35 +365,35 @@
               <h3 class="downloads-platform" data-i18n="downloadMacHeading">macOS</h3>
               <div class="download-grid">
                 <a class="download-link" data-project="nuflow" data-download="apple-silicon" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.6/Nuflow-0.10.6-apple-silicon.dmg" download>
-                  <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadApple">Apple Silicon</span></strong><span class="download-meta">macOS (ARM64)</span>
                 </a>
                 <a class="download-link" data-project="nuflow" data-download="intel" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.6/Nuflow-0.10.6-intel.dmg" download>
-                  <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadIntel">Intel</span></strong><span class="download-meta">macOS (x86_64)</span>
                 </a>
                 <a class="download-link" data-project="nuflow" data-download="universal" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.6/Nuflow-0.10.6-universal.dmg" download>
-                  <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadUniversal">Universal</span></strong><span class="download-meta" data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
                 </a>
               </div>
-              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 · x64</h3>
+              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 (x64)</h3>
               <div class="download-grid windows-download-grid">
                 <a class="download-link" data-project="nuflow" data-download="windows-setup" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.6/Nuflow-0.10.6-windows-x64-setup.exe" download>
-                  <strong data-i18n="downloadWindowsSetup">↓ Installer (.exe)</strong><span data-i18n="downloadWindowsSetupDetail">Guided setup</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsSetup">Installer (.exe)</span></strong><span class="download-meta" data-i18n="downloadWindowsSetupDetail">Guided setup</span>
                 </a>
                 <a class="download-link" data-project="nuflow" data-download="windows-portable" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.6/Nuflow-0.10.6-windows-x64-portable.zip" download>
-                  <strong data-i18n="downloadWindowsPortable">↓ Portable (.zip)</strong><span data-i18n="downloadWindowsPortableDetail">No installation required</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsPortable">Portable (.zip)</span></strong><span class="download-meta" data-i18n="downloadWindowsPortableDetail">No installation required</span>
                 </a>
               </div>
-              <h3 class="downloads-platform" data-i18n="downloadLinuxHeading">Linux · AppImage</h3>
+              <h3 class="downloads-platform" data-i18n="downloadLinuxHeading">Linux (AppImage)</h3>
               <div class="download-grid linux-download-grid">
                 <a class="download-link" data-project="nuflow" data-download="linux-x86_64" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.6/Nuflow-0.10.6-linux-x86_64.AppImage" download>
-                  <strong data-i18n="downloadLinuxX64">↓ x86_64</strong><span data-i18n="downloadLinuxAppImage">AppImage · Ubuntu 22.04+</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxX64">x86_64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
                 </a>
                 <a class="download-link" data-project="nuflow" data-download="linux-aarch64" href="https://github.com/RustedNewfie/Nuflow/releases/download/v0.10.6/Nuflow-0.10.6-linux-aarch64.AppImage" download>
-                  <strong data-i18n="downloadLinuxArm">↓ ARM64</strong><span data-i18n="downloadLinuxAppImage">AppImage · Ubuntu 22.04+</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxArm">ARM64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
                 </a>
               </div>
             </div>
-            <p class="release-links"><a href="https://github.com/RustedNewfie/Nuflow/releases/latest" target="_blank" rel="noreferrer" data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums →</a></p>
+            <p class="release-links"><plucked-underline><a class="pluck-link" href="https://github.com/RustedNewfie/Nuflow/releases/latest" target="_blank" rel="noreferrer" data-pluck><span data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline></p>
             <div class="stats">
               <div class="stat"><strong data-project-version="nuflow">0.10.6</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
@@ -263,10 +401,10 @@
             </div>
           </aside>
         </article>
-                <div class="section-label project-section-label"><span data-i18n="nufolioProjectLabel">02 / Nufolio</span></div>
+        <div class="section-label project-section-label"><span data-i18n="nufolioProjectLabel">02 / Nufolio</span></div>
         <article class="project-card">
           <div class="project-copy">
-            <p class="kicker" data-i18n="nufolioKicker">EPUB metadata &amp; cover editor · macOS, Windows &amp; Linux</p>
+            <p class="kicker" data-i18n="nufolioKicker">EPUB metadata &amp; cover editor for macOS, Windows, and Linux</p>
             <h2 id="nufolio-heading" class="project-title">Nufolio</h2>
             <p class="project-tagline" data-i18n="nufolioTitle">Every book,<br>beautifully catalogued.</p>
             <p data-i18n="nufolioBody">Nufolio is a desktop companion to Nuflow for editing EPUB 2 and EPUB 3 metadata and covers. Update book details, preview the OPF, and manage cover images while preserving the EPUB structure.</p>
@@ -281,12 +419,12 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
                 <span data-i18n="nufolioExplore">Explore Nufolio</span>
               </a>
-              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nufolio#readme" target="_blank" rel="noreferrer" data-i18n="nufolioReadme">Read the README →</a>
-              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nufolio/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="nufolioGuide">User Guide →</a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nufolio#readme" target="_blank" rel="noreferrer"><span data-i18n="nufolioReadme">Read the README</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nufolio/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer"><span data-i18n="nufolioGuide">User Guide</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
             </div>
           </div>
           <aside class="project-aside" aria-label="Nufolio project details" data-i18n-aria="ariaNufolioDetails">
-            <div class="aside-top"><span data-i18n="nufolioMark">Project mark</span><span>NU—02</span></div>
+            <div class="aside-top"><span data-i18n="nufolioMark">Project mark</span><span>NU 02</span></div>
             <div>
               <div class="app-icon"><picture><source type="image/webp" srcset="./assets/nufolio-icon.webp"><img src="./assets/nufolio-icon.png" alt="Nufolio Newfoundland dog and book icon" width="512" height="512" loading="lazy"></picture></div>
               <p class="icon-subcaption" data-i18n="nufolioIconCaption">A thoughtful home for every book.</p>
@@ -296,35 +434,35 @@
               <h3 class="downloads-platform" data-i18n="downloadMacHeading">macOS</h3>
               <div class="download-grid">
                 <a class="download-link" data-project="nufolio" data-download="apple-silicon" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.6/Nufolio-0.0.6-apple-silicon.dmg" download>
-                  <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadApple">Apple Silicon</span></strong><span class="download-meta">macOS (ARM64)</span>
                 </a>
                 <a class="download-link" data-project="nufolio" data-download="intel" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.6/Nufolio-0.0.6-intel.dmg" download>
-                  <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadIntel">Intel</span></strong><span class="download-meta">macOS (x86_64)</span>
                 </a>
                 <a class="download-link" data-project="nufolio" data-download="universal" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.6/Nufolio-0.0.6-universal.dmg" download>
-                  <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadUniversal">Universal</span></strong><span class="download-meta" data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
                 </a>
               </div>
-              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 · x64</h3>
+              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 (x64)</h3>
               <div class="download-grid windows-download-grid">
                 <a class="download-link" data-project="nufolio" data-download="windows-setup" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.6/Nufolio-0.0.6-windows-x64-setup.exe" download>
-                  <strong data-i18n="downloadWindowsSetup">↓ Installer (.exe)</strong><span data-i18n="downloadWindowsSetupDetail">Guided setup</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsSetup">Installer (.exe)</span></strong><span class="download-meta" data-i18n="downloadWindowsSetupDetail">Guided setup</span>
                 </a>
                 <a class="download-link" data-project="nufolio" data-download="windows-portable" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.6/Nufolio-0.0.6-windows-x64-portable.zip" download>
-                  <strong data-i18n="downloadWindowsPortable">↓ Portable (.zip)</strong><span data-i18n="downloadWindowsPortableDetail">No installation required</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsPortable">Portable (.zip)</span></strong><span class="download-meta" data-i18n="downloadWindowsPortableDetail">No installation required</span>
                 </a>
               </div>
-              <h3 class="downloads-platform" data-i18n="downloadLinuxHeading">Linux · AppImage</h3>
+              <h3 class="downloads-platform" data-i18n="downloadLinuxHeading">Linux (AppImage)</h3>
               <div class="download-grid linux-download-grid">
                 <a class="download-link" data-project="nufolio" data-download="linux-x86_64" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.6/Nufolio-0.0.6-linux-x86_64.AppImage" download>
-                  <strong data-i18n="downloadLinuxX64">↓ x86_64</strong><span data-i18n="downloadLinuxAppImage">AppImage · Ubuntu 22.04+</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxX64">x86_64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
                 </a>
                 <a class="download-link" data-project="nufolio" data-download="linux-aarch64" href="https://github.com/RustedNewfie/Nufolio/releases/download/v0.0.6/Nufolio-0.0.6-linux-aarch64.AppImage" download>
-                  <strong data-i18n="downloadLinuxArm">↓ ARM64</strong><span data-i18n="downloadLinuxAppImage">AppImage · Ubuntu 22.04+</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxArm">ARM64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
                 </a>
               </div>
             </div>
-            <p class="release-links"><a href="https://github.com/RustedNewfie/Nufolio/releases/latest" target="_blank" rel="noreferrer" data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums →</a></p>
+            <p class="release-links"><plucked-underline><a class="pluck-link" href="https://github.com/RustedNewfie/Nufolio/releases/latest" target="_blank" rel="noreferrer" data-pluck><span data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline></p>
             <div class="stats">
               <div class="stat"><strong data-project-version="nufolio">0.0.6</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
@@ -332,10 +470,10 @@
             </div>
           </aside>
         </article>
-                <div class="section-label project-section-label"><span data-i18n="nuframeProjectLabel">03 / Nuframe</span></div>
+        <div class="section-label project-section-label"><span data-i18n="nuframeProjectLabel">03 / Nuframe</span></div>
         <article class="project-card">
           <div class="project-copy">
-            <p class="kicker" data-i18n="nuframeKicker">CBR &amp; CBZ comic optimizer · macOS, Windows &amp; Linux</p>
+            <p class="kicker" data-i18n="nuframeKicker">CBR &amp; CBZ comic optimizer for macOS, Windows, and Linux</p>
             <h2 id="nuframe-heading" class="project-title">Nuframe</h2>
             <p class="project-tagline" data-i18n="nuframeTitle">Every panel,<br>reader-ready.</p>
             <p data-i18n="nuframeBody">Nuframe is a desktop companion to Nuflow and Nufolio for batch-optimizing comic archives for e-readers. Drop CBZ, CBR, CB7, or CBT files onto the queue, re-encode and resize pages, flatten nested folders, scrub junk files, and preview the savings before converting — originals stay untouched.</p>
@@ -350,12 +488,12 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
                 <span data-i18n="nuframeExplore">Explore Nuframe</span>
               </a>
-              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuframe#readme" target="_blank" rel="noreferrer" data-i18n="nuframeReadme">Read the README →</a>
-              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuframe/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="nuframeGuide">User Guide →</a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuframe#readme" target="_blank" rel="noreferrer"><span data-i18n="nuframeReadme">Read the README</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuframe/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer"><span data-i18n="nuframeGuide">User Guide</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
             </div>
           </div>
           <aside class="project-aside" aria-label="Nuframe project details" data-i18n-aria="ariaNuframeDetails">
-            <div class="aside-top"><span data-i18n="nuframeMark">Project mark</span><span>NU—03</span></div>
+            <div class="aside-top"><span data-i18n="nuframeMark">Project mark</span><span>NU 03</span></div>
             <div>
               <div class="app-icon"><picture><source type="image/webp" srcset="./assets/nuframe-icon.webp"><img src="./assets/nuframe-icon.png" alt="Nuframe Newfoundland dog with paws on a stack of comics icon" width="512" height="512" loading="lazy"></picture></div>
               <p class="icon-subcaption" data-i18n="nuframeIconCaption">Paws on a stack of comics.</p>
@@ -365,35 +503,35 @@
               <h3 class="downloads-platform" data-i18n="downloadMacHeading">macOS</h3>
               <div class="download-grid">
                 <a class="download-link" data-project="nuframe" data-download="apple-silicon" href="https://github.com/RustedNewfie/Nuframe/releases/download/v0.0.3/Nuframe-0.0.3-apple-silicon.dmg" download>
-                  <strong data-i18n="downloadApple">↓ Apple Silicon</strong><span>macOS · ARM64</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadApple">Apple Silicon</span></strong><span class="download-meta">macOS (ARM64)</span>
                 </a>
                 <a class="download-link" data-project="nuframe" data-download="intel" href="https://github.com/RustedNewfie/Nuframe/releases/download/v0.0.3/Nuframe-0.0.3-intel.dmg" download>
-                  <strong data-i18n="downloadIntel">↓ Intel</strong><span>macOS · x86_64</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadIntel">Intel</span></strong><span class="download-meta">macOS (x86_64)</span>
                 </a>
                 <a class="download-link" data-project="nuframe" data-download="universal" href="https://github.com/RustedNewfie/Nuframe/releases/download/v0.0.3/Nuframe-0.0.3-universal.dmg" download>
-                  <strong data-i18n="downloadUniversal">↓ Universal</strong><span data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadUniversal">Universal</span></strong><span class="download-meta" data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
                 </a>
               </div>
-              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 · x64</h3>
+              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 (x64)</h3>
               <div class="download-grid windows-download-grid">
                 <a class="download-link" data-project="nuframe" data-download="windows-setup" href="https://github.com/RustedNewfie/Nuframe/releases/download/v0.0.3/Nuframe-0.0.3-windows-x64-setup.exe" download>
-                  <strong data-i18n="downloadWindowsSetup">↓ Installer (.exe)</strong><span data-i18n="downloadWindowsSetupDetail">Guided setup</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsSetup">Installer (.exe)</span></strong><span class="download-meta" data-i18n="downloadWindowsSetupDetail">Guided setup</span>
                 </a>
                 <a class="download-link" data-project="nuframe" data-download="windows-portable" href="https://github.com/RustedNewfie/Nuframe/releases/download/v0.0.3/Nuframe-0.0.3-windows-x64-portable.zip" download>
-                  <strong data-i18n="downloadWindowsPortable">↓ Portable (.zip)</strong><span data-i18n="downloadWindowsPortableDetail">No installation required</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsPortable">Portable (.zip)</span></strong><span class="download-meta" data-i18n="downloadWindowsPortableDetail">No installation required</span>
                 </a>
               </div>
-              <h3 class="downloads-platform" data-i18n="downloadLinuxHeading">Linux · AppImage</h3>
+              <h3 class="downloads-platform" data-i18n="downloadLinuxHeading">Linux (AppImage)</h3>
               <div class="download-grid linux-download-grid">
                 <a class="download-link" data-project="nuframe" data-download="linux-x86_64" href="https://github.com/RustedNewfie/Nuframe/releases/download/v0.0.3/Nuframe-0.0.3-linux-x86_64.AppImage" download>
-                  <strong data-i18n="downloadLinuxX64">↓ x86_64</strong><span data-i18n="downloadLinuxAppImage">AppImage · Ubuntu 22.04+</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxX64">x86_64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
                 </a>
                 <a class="download-link" data-project="nuframe" data-download="linux-aarch64" href="https://github.com/RustedNewfie/Nuframe/releases/download/v0.0.3/Nuframe-0.0.3-linux-aarch64.AppImage" download>
-                  <strong data-i18n="downloadLinuxArm">↓ ARM64</strong><span data-i18n="downloadLinuxAppImage">AppImage · Ubuntu 22.04+</span>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxArm">ARM64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
                 </a>
               </div>
             </div>
-            <p class="release-links"><a href="https://github.com/RustedNewfie/Nuframe/releases/latest" target="_blank" rel="noreferrer" data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums →</a></p>
+            <p class="release-links"><plucked-underline><a class="pluck-link" href="https://github.com/RustedNewfie/Nuframe/releases/latest" target="_blank" rel="noreferrer" data-pluck><span data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline></p>
             <div class="stats">
               <div class="stat"><strong data-project-version="nuframe">0.0.3</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
@@ -410,91 +548,105 @@
           <p data-i18n="developerBio">Independent maker building useful, carefully crafted software. Nuflow, Nufolio, and Nuframe are open-source desktop apps written in Rust.</p>
         </div>
         <nav class="dev-links" aria-label="Developer links" data-i18n-aria="ariaDeveloperLinks">
-          <a href="https://github.com/RustedNewfie" target="_blank" rel="noreferrer">GitHub →</a>
-          <a href="mailto:RustedNewfie@iCloud.com" data-i18n="contact">Email →</a>
+          <plucked-underline><a class="pluck-link" href="https://github.com/RustedNewfie" target="_blank" rel="noreferrer" data-pluck><span>GitHub</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline>
+          <plucked-underline><a class="pluck-link" href="mailto:RustedNewfie@iCloud.com" data-pluck><span data-i18n="contact">Email</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline>
         </nav>
       </section>
     </main>
 
-    <footer class="footer"><span data-i18n="footerLeft">Made with care for the books you carry.</span><span>© <span id="year"></span> RustedNewfie · <span data-i18n="footerRight">Open source, always.</span> · <span data-i18n="analyticsNote">Anonymous visit statistics via GoatCounter.</span></span></footer>
+    <footer class="footer">
+      <span data-i18n="footerLeft">Made with care for the books you carry.</span>
+      <div class="footer-meta">
+        <span>© <span id="year"></span> RustedNewfie</span>
+        <span data-i18n="footerRight">Open source, always.</span>
+        <span data-i18n="analyticsNote">Anonymous visit statistics via GoatCounter.</span>
+      </div>
+    </footer>
   </div>
   <script>
     const translations = {
       en: {
-        skipLink: "Skip to content", ariaDisplaySettings: "Display settings", ariaNuflowDetails: "Nuflow project details", ariaNufolioDetails: "Nufolio project details", ariaNuframeDetails: "Nuframe project details", ariaDeveloperLinks: "Developer links", releaseNotes: "Release notes &amp; SHA-256 checksums →", analyticsNote: "Anonymous visit statistics via GoatCounter.", recommended: "Recommended for your system", themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "Independent open-source projects",
-        tagline: "Independent software for better digital books.", viewProject: "Explore the project", readme: "Read the README →", userGuide: "User Guide →",
-        downloadsHeading: "Download", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64", downloadLinuxHeading: "Linux · AppImage",
-        downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
-        downloadWindowsSetup: "↓ Installer (.exe)", downloadWindowsSetupDetail: "Guided setup",
-        downloadWindowsPortable: "↓ Portable (.zip)", downloadWindowsPortableDetail: "No installation required",
-        downloadLinuxX64: "↓ x86_64", downloadLinuxArm: "↓ ARM64", downloadLinuxAppImage: "AppImage · Ubuntu 22.04+",
-        projectLabel: "01 / Nuflow", cardKicker: "EPUB optimizer · macOS, Windows &amp; Linux", projectTitle: "Keep the story.<br>Lose the weight.",
+        skipLink: "Skip to content", ariaDisplaySettings: "Display settings", ariaNuflowDetails: "Nuflow project details", ariaNufolioDetails: "Nufolio project details", ariaNuframeDetails: "Nuframe project details", ariaDeveloperLinks: "Developer links", releaseNotes: "Release notes &amp; SHA-256 checksums", analyticsNote: "Anonymous visit statistics via GoatCounter.", recommended: "Recommended", themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "Independent open-source projects",
+        tagline: "Independent software for better digital books.", viewProject: "Explore the project", readme: "Read the README", userGuide: "User Guide",
+        downloadsHeading: "Download", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 (x64)", downloadLinuxHeading: "Linux (AppImage)",
+        downloadApple: "Apple Silicon", downloadIntel: "Intel", downloadUniversal: "Universal", downloadUniversalDetail: "ARM64 + Intel",
+        downloadWindowsSetup: "Installer (.exe)", downloadWindowsSetupDetail: "Guided setup",
+        downloadWindowsPortable: "Portable (.zip)", downloadWindowsPortableDetail: "No installation required",
+        downloadLinuxX64: "x86_64", downloadLinuxArm: "ARM64", downloadLinuxAppImage: "AppImage, Ubuntu 22.04+",
+        projectLabel: "01 / Nuflow", cardKicker: "EPUB optimizer for macOS, Windows, and Linux", projectTitle: "Keep the story.<br>Lose the weight.",
         projectBody: "Nuflow is a desktop app for macOS, Windows, and Linux that batch-optimizes EPUBs: drop files or folders onto the queue, convert and resize images, remove embedded fonts, clean XHTML and reflow-breaking CSS, then validate the result. Preview savings and cleanup stats before saving; originals stay untouched.",
         featureFormats: "Three image formats", featureFormatsBody: "Convert to WebP, JPEG, or PNG.", featureFlow: "Reader-ready cleanup", featureFlowBody: "Clean fonts, XHTML, and reflow-breaking CSS.",
-        featureSafe: "Preview & validate", featureSafeBody: "Review savings and copy the compact conversion log.", featureOpen: "Made to be open", featureOpenBody: "Free and open source under the MIT license.",
+        featureSafe: "Preview &amp; validate", featureSafeBody: "Review savings and copy the compact conversion log.", featureOpen: "Made to be open", featureOpenBody: "Free and open source under the MIT license.",
         asideLabel: "Project mark", iconCaption: "The Newfoundland, helping books breathe.", version: "Version", languages: "Languages", license: "License",
-        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "EPUB metadata &amp; cover editor · macOS, Windows &amp; Linux", nufolioTitle: "Every book,<br>beautifully catalogued.",
+        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "EPUB metadata &amp; cover editor for macOS, Windows, and Linux", nufolioTitle: "Every book,<br>beautifully catalogued.",
         nufolioBody: "Nufolio is a desktop companion to Nuflow for editing EPUB 2 and EPUB 3 metadata and covers. Update book details, preview the OPF, and manage cover images while preserving the EPUB structure.",
         nufolioMetadata: "EPUB 2 &amp; 3 metadata", nufolioMetadataBody: "Edit book details with Sigil-compatible semantics.",
         nufolioCovers: "Cover &amp; image manager", nufolioCoversBody: "Preview, replace, add, or remove EPUB images.",
         nufolioSafe: "Careful EPUB saving", nufolioSafeBody: "Preserve archive structure and compress efficiently.",
         nufolioThemes: "E-Ink &amp; 44 languages", nufolioThemesBody: "A familiar design, available in your language.",
-        nufolioExplore: "Explore Nufolio", nufolioReadme: "Read the README →", nufolioGuide: "User Guide →",
+        nufolioExplore: "Explore Nufolio", nufolioReadme: "Read the README", nufolioGuide: "User Guide",
         nufolioMark: "Project mark", nufolioIconCaption: "A thoughtful home for every book.",
         nufolioDownloads: "Download",
-        nuframeProjectLabel: "03 / Nuframe", nuframeKicker: "CBR &amp; CBZ comic optimizer · macOS, Windows &amp; Linux", nuframeTitle: "Every panel,<br>reader-ready.",
+        nuframeProjectLabel: "03 / Nuframe", nuframeKicker: "CBR &amp; CBZ comic optimizer for macOS, Windows, and Linux", nuframeTitle: "Every panel,<br>reader-ready.",
         nuframeBody: "Nuframe is a desktop companion to Nuflow and Nufolio for batch-optimizing comic archives for e-readers. Drop CBZ, CBR, CB7, or CBT files onto the queue, re-encode and resize pages, flatten nested folders, scrub junk files, and preview the savings before converting — originals stay untouched.",
         nuframeFormats: "CBZ, CBR, CB7 &amp; CBT", nuframeFormatsBody: "Containers detected by magic bytes, not extensions.",
         nuframePages: "Pages, resized &amp; re-encoded", nuframePagesBody: "JPEG, WebP, or PNG at 800 × 1280 by default.",
         nuframeSafe: "Preview before you convert", nuframeSafeBody: "A safe dry run with savings stats; no overwrites.",
         nuframeThemes: "E-Ink &amp; 44 languages", nuframeThemesBody: "A familiar design, available in your language.",
-        nuframeExplore: "Explore Nuframe", nuframeReadme: "Read the README →", nuframeGuide: "User Guide →",
+        nuframeExplore: "Explore Nuframe", nuframeReadme: "Read the README", nuframeGuide: "User Guide",
         nuframeMark: "Project mark", nuframeIconCaption: "Paws on a stack of comics.",
         nuframeDownloads: "Download",
         developerLabel: "04 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow, Nufolio, and Nuframe are open-source desktop apps written in Rust.",
-        contact: "Email →", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
+        contact: "Email", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
       },
       pl: {
-        skipLink: "Przejdź do treści", ariaDisplaySettings: "Ustawienia wyświetlania", ariaNuflowDetails: "Szczegóły projektu Nuflow", ariaNufolioDetails: "Szczegóły projektu Nufolio", ariaNuframeDetails: "Szczegóły projektu Nuframe", ariaDeveloperLinks: "Linki twórcy", releaseNotes: "Informacje o wydaniu i sumy SHA-256 →", analyticsNote: "Anonimowe statystyki odwiedzin przez GoatCounter.", recommended: "Polecane dla Twojego systemu", themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależne projekty open source",
-        tagline: "Niezależne oprogramowanie dla lepszych książek cyfrowych.", viewProject: "Poznaj projekt", readme: "Przeczytaj README →", userGuide: "Podręcznik użytkownika →",
-        downloadsHeading: "Pobierz", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 · x64", downloadLinuxHeading: "Linux · AppImage",
-        downloadApple: "↓ Apple Silicon", downloadIntel: "↓ Intel", downloadUniversal: "↓ Universal", downloadUniversalDetail: "ARM64 + Intel",
-        downloadWindowsSetup: "↓ Instalator (.exe)", downloadWindowsSetupDetail: "Instalacja krok po kroku",
-        downloadWindowsPortable: "↓ Wersja portable (.zip)", downloadWindowsPortableDetail: "Bez instalacji",
-        downloadLinuxX64: "↓ x86_64", downloadLinuxArm: "↓ ARM64", downloadLinuxAppImage: "AppImage · Ubuntu 22.04+",
-        projectLabel: "01 / Nuflow", cardKicker: "Optymalizator EPUB · macOS, Windows i Linux", projectTitle: "Zachowaj historię.<br>Pozbądź się zbędnych megabajtów.",
+        skipLink: "Przejdź do treści", ariaDisplaySettings: "Ustawienia wyświetlania", ariaNuflowDetails: "Szczegóły projektu Nuflow", ariaNufolioDetails: "Szczegóły projektu Nufolio", ariaNuframeDetails: "Szczegóły projektu Nuframe", ariaDeveloperLinks: "Linki twórcy", releaseNotes: "Informacje o wydaniu i sumy SHA-256", analyticsNote: "Anonimowe statystyki odwiedzin przez GoatCounter.", recommended: "Polecane", themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależne projekty open source",
+        tagline: "Niezależne oprogramowanie dla lepszych książek cyfrowych.", viewProject: "Poznaj projekt", readme: "Przeczytaj README", userGuide: "Podręcznik użytkownika",
+        downloadsHeading: "Pobierz", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 (x64)", downloadLinuxHeading: "Linux (AppImage)",
+        downloadApple: "Apple Silicon", downloadIntel: "Intel", downloadUniversal: "Universal", downloadUniversalDetail: "ARM64 + Intel",
+        downloadWindowsSetup: "Instalator (.exe)", downloadWindowsSetupDetail: "Instalacja krok po kroku",
+        downloadWindowsPortable: "Wersja portable (.zip)", downloadWindowsPortableDetail: "Bez instalacji",
+        downloadLinuxX64: "x86_64", downloadLinuxArm: "ARM64", downloadLinuxAppImage: "AppImage, Ubuntu 22.04+",
+        projectLabel: "01 / Nuflow", cardKicker: "Optymalizator EPUB dla macOS, Windows i Linux", projectTitle: "Zachowaj historię.<br>Pozbądź się zbędnych megabajtów.",
         projectBody: "Nuflow to aplikacja na macOS, Windows i Linux do wsadowej optymalizacji EPUB-ów: upuść pliki lub foldery na kolejkę, konwertuj i zmniejszaj obrazy, usuwaj osadzone czcionki, porządkuj XHTML i CSS utrudniający zmianę układu, a wynik zostanie sprawdzony. Przed zapisem pokazuje oszczędności i statystyki; oryginały pozostają nietknięte.",
         featureFormats: "Trzy formaty obrazów", featureFormatsBody: "Konwersja do WebP, JPEG lub PNG.", featureFlow: "Porządkowanie dla czytników", featureFlowBody: "Czyści czcionki, XHTML i CSS utrudniający zmianę układu.",
         featureSafe: "Podgląd i walidacja", featureSafeBody: "Sprawdź oszczędności i skopiuj zwięzły raport konwersji.", featureOpen: "Projekt open source", featureOpenBody: "Darmowe oprogramowanie na licencji MIT.",
         asideLabel: "Znak projektu", iconCaption: "Nowofundland pomaga książkom złapać oddech.", version: "Wersja", languages: "Języki", license: "Licencja",
-        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "Edytor metadanych i okładek EPUB · macOS, Windows i Linux", nufolioTitle: "Każda książka<br>pięknie skatalogowana.",
+        nufolioProjectLabel: "02 / Nufolio", nufolioKicker: "Edytor metadanych i okładek EPUB dla macOS, Windows i Linux", nufolioTitle: "Każda książka<br>pięknie skatalogowana.",
         nufolioBody: "Nufolio to aplikacja towarzysząca Nuflow, służąca do edycji metadanych i okładek EPUB 2 oraz EPUB 3. Umożliwia aktualizację informacji o książce, podgląd OPF i zarządzanie obrazami okładek z zachowaniem struktury EPUB.",
         nufolioMetadata: "Metadane EPUB 2 i 3", nufolioMetadataBody: "Edytuj informacje o książce zgodnie z semantyką Sigil.",
         nufolioCovers: "Okładki i obrazy", nufolioCoversBody: "Przeglądaj, zmieniaj, dodawaj i usuwaj obrazy EPUB.",
         nufolioSafe: "Bezpieczny zapis EPUB", nufolioSafeBody: "Zachowuje strukturę archiwum i skutecznie kompresuje.",
         nufolioThemes: "E-Ink i 44 języki", nufolioThemesBody: "Znany styl interfejsu dostępny w Twoim języku.",
-        nufolioExplore: "Poznaj Nufolio", nufolioReadme: "Przeczytaj README →", nufolioGuide: "Podręcznik użytkownika →",
+        nufolioExplore: "Poznaj Nufolio", nufolioReadme: "Przeczytaj README", nufolioGuide: "Podręcznik użytkownika",
         nufolioMark: "Znak projektu", nufolioIconCaption: "Dopracowany dom dla każdej książki.",
         nufolioDownloads: "Pobierz",
-        nuframeProjectLabel: "03 / Nuframe", nuframeKicker: "Optymalizator komiksów CBR i CBZ · macOS, Windows i Linux", nuframeTitle: "Każdy kadr<br>gotowy na czytnik.",
+        nuframeProjectLabel: "03 / Nuframe", nuframeKicker: "Optymalizator komiksów CBR i CBZ dla macOS, Windows i Linux", nuframeTitle: "Każdy kadr<br>gotowy na czytnik.",
         nuframeBody: "Nuframe to aplikacja towarzysząca Nuflow i Nufolio, służąca do wsadowej optymalizacji archiwów komiksów pod czytniki e-ink. Upuść pliki CBZ, CBR, CB7 lub CBT na kolejkę, przekoduj i przeskaluj strony, spłaszcz zagnieżdżone foldery, usuń zbędne pliki i podejrzyj oszczędności przed konwersją — oryginały pozostają nietknięte.",
         nuframeFormats: "CBZ, CBR, CB7 i CBT", nuframeFormatsBody: "Kontenery wykrywane po sygnaturze, nie rozszerzeniu.",
         nuframePages: "Strony: skalowanie i przekodowanie", nuframePagesBody: "JPEG, WebP lub PNG, domyślnie 800 × 1280.",
         nuframeSafe: "Podgląd przed konwersją", nuframeSafeBody: "Bezpieczna próba ze statystykami oszczędności, bez nadpisywania.",
         nuframeThemes: "E-Ink i 44 języki", nuframeThemesBody: "Znany styl interfejsu dostępny w Twoim języku.",
-        nuframeExplore: "Poznaj Nuframe", nuframeReadme: "Przeczytaj README →", nuframeGuide: "Podręcznik użytkownika →",
+        nuframeExplore: "Poznaj Nuframe", nuframeReadme: "Przeczytaj README", nuframeGuide: "Podręcznik użytkownika",
         nuframeMark: "Znak projektu", nuframeIconCaption: "Łapy na stosie komiksów.",
         nuframeDownloads: "Pobierz",
         developerLabel: "04 / Twórca", developerBio: "Niezależny twórca przydatnego i dopracowanego oprogramowania. Nuflow, Nufolio i Nuframe to otwarte aplikacje desktopowe napisane w Rust.",
-        contact: "E-mail →", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
+        contact: "E-mail", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
       }
     };
     const body = document.body;
     const themeButton = document.getElementById("theme-toggle");
+    const themeNameSwap = document.getElementById("theme-name");
     const languageButton = document.getElementById("language-toggle");
     const systemLocale = navigator.languages?.[0] || navigator.language || "en";
     const systemLanguage = systemLocale.toLowerCase().split(/[-_]/, 1)[0] === "pl" ? "pl" : "en";
     let language = systemLanguage;
+    const syncThemeLabel = () => {
+      const isColor = body.dataset.theme === "color";
+      themeButton.setAttribute("aria-pressed", String(isColor));
+      themeButton.setAttribute("aria-label", isColor ? (language === "en" ? "Switch to E-Ink theme" : "Włącz motyw E-Ink") : (language === "en" ? "Switch to color theme" : "Włącz motyw kolorowy"));
+      themeNameSwap.dataset.state = isColor ? "color" : "eink";
+    };
     const setLanguage = (next, persist = true) => {
       language = next;
       document.documentElement.lang = next;
@@ -509,19 +661,20 @@
       document.querySelectorAll(".download-link.recommended").forEach((element) => {
         element.dataset.recommendedLabel = translations[next].recommended;
       });
+      languageButton.querySelectorAll(".lang-option").forEach((option) => {
+        option.dataset.active = String(option.dataset.lang === next);
+      });
       languageButton.setAttribute("aria-label", next === "en" ? "Switch language to Polish" : "Zmień język na angielski");
       languageButton.lang = next;
+      syncThemeLabel();
       if (persist) {
         try { localStorage.setItem("rustednewfie-language", next); } catch {}
       }
     };
     const setTheme = (next) => {
       body.dataset.theme = next;
-      const isColor = next === "color";
-      themeButton.setAttribute("aria-pressed", String(isColor));
-      themeButton.setAttribute("aria-label", isColor ? (language === "en" ? "Switch to E-Ink theme" : "Włącz motyw E-Ink") : (language === "en" ? "Switch to color theme" : "Włącz motyw kolorowy"));
-      document.getElementById("theme-name").textContent = translations[language][isColor ? "themeColor" : "themeEink"];
-      document.querySelector('meta[name="theme-color"]').content = isColor ? "#edf4ef" : "#ffffff";
+      syncThemeLabel();
+      document.querySelector('meta[name="theme-color"]').content = next === "color" ? "#edf4ef" : "#ffffff";
       try { localStorage.setItem("rustednewfie-theme", next); } catch {}
     };
     const markRecommended = (key) => {
@@ -548,6 +701,123 @@
       }
       return null;
     };
+    /* PluckedUnderline microinteraction adapted from microinteractions.dev (MIT). */
+    const TOUCH_GRACE_MS = 50;
+    let touchedAt = -Infinity;
+    class PluckedUnderline extends HTMLElement {
+      connectedCallback() {
+        this._controller = new AbortController();
+        const { signal } = this._controller;
+        const link = this.querySelector("[data-pluck]");
+        const string = link?.querySelector(".pluck-string");
+        const path = string?.querySelector("path");
+        if (!link || !string || !path) return;
+        let quiet;
+        let armed = false;
+        let keyboardFocus = false;
+        let last;
+        const updateDuration = () => {
+          const width = string.getBoundingClientRect().width;
+          const ms = Math.min(Math.max(width * 13, 400), 1200);
+          link.style.setProperty("--pluck-duration", `${Math.round(ms)}ms`);
+        };
+        const resize = new ResizeObserver(updateDuration);
+        resize.observe(link);
+        const pluck = (clientX) => {
+          const box = string.getBoundingClientRect();
+          if (!box.width) return;
+          const x = Math.min(Math.max(((clientX - box.left) / box.width) * 100, 15), 85);
+          const bend = Math.min(Math.max(box.width / 18, 2), 5);
+          link.removeAttribute("data-plucked");
+          link.removeAttribute("data-ringing");
+          string.style.transition = path.style.transition = "none";
+          link.style.setProperty("--pluck-x", `${x}%`);
+          path.setAttribute("d", `M0 6 Q${x.toFixed(1)} ${(6 + bend * 2).toFixed(1)} 100 6`);
+          void getComputedStyle(string).clipPath;
+          void getComputedStyle(path).transform;
+          string.style.transition = path.style.transition = "";
+          link.setAttribute("data-plucked", "");
+          link.setAttribute("data-ringing", "");
+        };
+        const settle = () => {
+          if (!link.hasAttribute("data-plucked") && !string.getAnimations().length) {
+            link.removeAttribute("data-ringing");
+          }
+        };
+        const release = () => {
+          link.removeAttribute("data-plucked");
+          settle();
+        };
+        ["transitionend", "transitioncancel"].forEach((type) => {
+          string.addEventListener(type, (event) => {
+            if (event.target === string) settle();
+          }, { signal });
+        });
+        const touchedRecently = () => performance.now() - touchedAt < TOUCH_GRACE_MS;
+        const moved = (event) => event.movementX !== 0 || event.movementY !== 0 || !last || last.x !== event.clientX || last.y !== event.clientY;
+        const remember = (event) => { last = { x: event.clientX, y: event.clientY }; };
+        document.addEventListener("pointermove", remember, { signal, passive: true });
+        document.addEventListener("pointerdown", remember, { signal, passive: true });
+        link.addEventListener("pointerenter", (event) => {
+          if (event.pointerType === "mouse" && !touchedRecently()) armed = true;
+        }, { signal });
+        link.addEventListener("pointermove", (event) => {
+          if (!armed || event.pointerType !== "mouse" || touchedRecently() || !moved(event)) return;
+          armed = false;
+          pluck(event.clientX);
+        }, { signal });
+        link.addEventListener("pointerleave", (event) => {
+          if (event.pointerType !== "mouse") return;
+          armed = false;
+          release();
+        }, { signal });
+        link.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse") return;
+          link.setAttribute("data-touch-active", "");
+          pluck(event.clientX);
+          clearTimeout(quiet);
+          const ms = parseFloat(link.style.getPropertyValue("--pluck-duration")) || 1200;
+          quiet = setTimeout(() => {
+            link.removeAttribute("data-touch-active");
+            release();
+          }, ms + 400);
+        }, { signal });
+        link.addEventListener("pointerup", (event) => {
+          if (event.pointerType !== "mouse") touchedAt = performance.now();
+        }, { signal });
+        link.addEventListener("pointercancel", (event) => {
+          if (event.pointerType === "mouse") return;
+          touchedAt = performance.now();
+          clearTimeout(quiet);
+          link.removeAttribute("data-touch-active");
+          release();
+        }, { signal });
+        link.addEventListener("focus", () => {
+          keyboardFocus = link.matches(":focus-visible");
+        }, { signal });
+        link.addEventListener("blur", () => {
+          const fromKeyboard = keyboardFocus;
+          keyboardFocus = false;
+          link.removeAttribute("data-touch-active");
+          if (!fromKeyboard || link.hasAttribute("data-plucked")) return;
+          string.style.transition = path.style.transition = "none";
+          settle();
+          void getComputedStyle(string).clipPath;
+          void getComputedStyle(path).transform;
+          string.style.transition = path.style.transition = "";
+        }, { signal });
+        signal.addEventListener("abort", () => {
+          resize.disconnect();
+          clearTimeout(quiet);
+        });
+      }
+      disconnectedCallback() {
+        this._controller?.abort();
+      }
+    }
+    if (!customElements.get("plucked-underline")) {
+      customElements.define("plucked-underline", PluckedUnderline);
+    }
     detectDownload().then(markRecommended);
     themeButton.addEventListener("click", () => setTheme(body.dataset.theme === "color" ? "eink" : "color"));
     languageButton.addEventListener("click", () => setLanguage(language === "en" ? "pl" : "en"));
