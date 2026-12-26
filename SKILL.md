@@ -16,7 +16,7 @@ frontend build, or server-side runtime.
 
 - `index.html` contains HTML, CSS, translations, theme logic, language logic,
   release download buttons, and GoatCounter integration.
-- `assets/icon_lineart_squircle.png`, `assets/nufolio-icon.png`, and `assets/nuframe-icon.png` are the Nuflow, Nufolio, and Nuframe project icons, each with a 460px WebP variant served via `<picture>`; `assets/og-image.png` is the 1200x630 social preview with all three icons. Regenerate WebP/OG assets when icons change.
+- `assets/icon_lineart_squircle.png`, `assets/nufolio-icon.png`, and `assets/nuframe-icon.png` are the Nuflow, Nufolio, and Nuframe project icons, each with a 460px WebP variant served via `<picture>`; `assets/og-image.png` is the 1200x630 social preview with all three icons. Regenerate WebP/OG assets when icons change. Nuframe icon is mirrored horizontally (2026-12-26) to distinguish it from Nuflow.
 - `.github/scripts/sync-releases.py` reads the latest stable Nuflow,
   Nufolio, and Nuframe releases and updates all version stats and installer links.
 - `.github/scripts/test_sync_releases.py` verifies synchronization behavior.
