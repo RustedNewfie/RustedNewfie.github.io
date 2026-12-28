@@ -7,7 +7,9 @@ description: maintain RustedNewfie's one-page GitHub Pages portfolio, bilingual 
 ## Read first
 
 Read `README.md`, `index.html`, `.github/workflows/sync-releases.yml`,
-and `.github/scripts/sync-releases.py` before making changes.
+`.github/workflows/ci.yml`, `.github/scripts/sync-releases.py`,
+`.github/scripts/check_page.py`, and `.github/scripts/test_sync_releases.py`
+before making changes.
 
 This repository is a static GitHub Pages site. It has no package manifest,
 frontend build, or server-side runtime.
@@ -23,9 +25,14 @@ frontend build, or server-side runtime.
 - `.github/workflows/sync-releases.yml` runs synchronization every six
   hours and supports manual runs.
 - `.github/scripts/check_page.py` validates i18n parity, the English
-  fallback, download markers, head meta, and JavaScript syntax;
+  fallback, download markers and version/link sync (including that download
+  headings carry no version), head meta and the initial `theme-color`,
+  local-asset existence, and JavaScript syntax when Node.js is available;
   `.github/workflows/ci.yml` runs it and the sync tests on pull requests
   and pushes to `main`.
+- `assets/banner.png` (1280x420) is the README banner only; it is not
+  referenced by `index.html`. `404.html` (bilingual notice), `robots.txt`,
+  and `sitemap.xml` complete the published site.
 
 ## Product invariants
 
@@ -34,18 +41,26 @@ frontend build, or server-side runtime.
 - Preserve manual language choice after it is selected.
 - Keep aria labels translated via `data-i18n-aria`, the skip link, and the recommended-download highlight for the visitor's OS.
 - Preserve the E-Ink and color theme controls and persisted theme preference.
-- Keep the Nuflow project, developer, download, and external repository links intact.
-- Keep all three project cards and their bilingual descriptions; versions and assets reflect their latest published releases.
-- Keep download links as direct assets from
-  `RustedNewfie/Nuflow/releases/download`.
-- Keep Nuflow download keys synchronized for all targets: Apple Silicon, Intel,
-  Universal, Windows setup, Windows portable, Linux x86_64 AppImage, and Linux
-  ARM64 AppImage.
-- Keep Nufolio and Nuframe download links tied to published assets from
-  `RustedNewfie/Nufolio/releases/download` and
-  `RustedNewfie/Nuframe/releases/download`, synchronized automatically like Nuflow's.
-- Do not display GoatCounter or other analytics data on the public page.
-- Keep the canonical link, favicon, and Open Graph/Twitter meta in the page head; the static HTML fallback text must match the English translations, since crawlers see it before JavaScript runs.
+- Keep all three project cards and their bilingual descriptions, the
+  developer section (GitHub and email links), and every external repository
+  link intact; versions and assets reflect the latest published releases.
+- Keep download links as direct assets from each project's
+  `RustedNewfie/<Project>/releases/download` path, with all seven download
+  keys synchronized per project: Apple Silicon, Intel, Universal, Windows
+  setup, Windows portable, Linux x86_64 AppImage, and Linux ARM64 AppImage.
+- Keep the per-card stats (version, 44 languages, MIT) and the
+  release-notes / SHA-256 links; do not duplicate current version numbers
+  in `README.md` or this file — synchronization updates only `index.html`,
+  so the live page is the source of truth for published versions.
+- Preserve the legacy `nuflow-language` / `nuflow-theme` localStorage
+  fallbacks alongside the current `rustednewfie-*` keys, the E-Ink default
+  theme, and the `prefers-reduced-motion` handling.
+- Do not display GoatCounter or other analytics data on the public page
+  (the bilingual footer note about anonymous GoatCounter statistics stays).
+- Keep the canonical link, favicon/apple-touch-icon, Open Graph/Twitter
+  meta, and JSON-LD `SoftwareApplication` entries for all three projects in
+  the page head; the static HTML fallback text must match the English
+  translations, since crawlers see it before JavaScript runs.
 - Do not commit secrets or tracking credentials.
 - Keep all three projects' links and version stats synced with their latest stable releases. The version appears once per card, in the stats row; download headings carry no version.
 
@@ -117,12 +132,16 @@ project's release is incomplete. Download links carry
 carry `data-project-version`.
 
 GitHub Actions runs the tests before the live synchronization. The workflow
-uses `contents: write` and only creates a commit when `index.html` differs.
+runs at minute 17 UTC every six hours (cron `17 */6 * * *`) plus manual
+dispatch, is serialized by a concurrency group, uses `contents: write`, and
+only creates a commit (touching only `index.html`) when `index.html` differs.
 
 ## Deployment
 
-GitHub Pages publishes `main` from the repository root. Push changes to `main`
-and verify the Pages build in repository Actions.
+GitHub Pages publishes `main` from the repository root. Human changes go
+through pull requests, and this repository allows rebase merges only (the
+release-sync bot commits directly to `main`). After a change lands, verify
+the Pages build in repository Actions.
 
 Public site:
 
