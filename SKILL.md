@@ -1,6 +1,6 @@
 ---
 name: rustednewfie-profile-maintainer
-description: maintain RustedNewfie's one-page GitHub Pages portfolio, bilingual EN/PL translations, E-Ink and color themes, Nuflow, Nufolio, and Nuframe project cards, download links, GoatCounter analytics, and release synchronization for all three projects.
+description: maintain RustedNewfie's one-page GitHub Pages portfolio, bilingual EN/PL translations, E-Ink and color themes, Nuflow, Nufolio, Nuframe, and Nuflash project cards, download links, GoatCounter analytics, and release synchronization for all three projects.
 ---
 # RustedNewfie profile-site maintenance
 
@@ -18,7 +18,7 @@ frontend build, or server-side runtime.
 
 - `index.html` contains HTML, CSS, translations, theme logic, language logic,
   release download buttons, and GoatCounter integration.
-- `assets/icon_lineart_squircle.png`, `assets/nufolio-icon.png`, and `assets/nuframe-icon.png` are the Nuflow, Nufolio, and Nuframe project icons, each with a 460px WebP variant served via `<picture>`; `assets/og-image.png` is the 1200x630 social preview with all three icons. Regenerate WebP/OG assets when icons change. Nuframe icon is mirrored horizontally (2026-12-26) to distinguish it from Nuflow.
+- `assets/icon_lineart_squircle.png`, `assets/nufolio-icon.png`, and `assets/nuframe-icon.png` are the Nuflow, Nufolio, and Nuframe project icons, each with a 460px WebP variant served via `<picture>`; `assets/nuflash-icon.png` (Nuflash, beta) likewise has a 460px WebP variant; `assets/og-image.png` is the 1200x630 social preview with all four icons. Regenerate WebP/OG assets when icons change. Nuframe icon is mirrored horizontally (2026-12-26) to distinguish it from Nuflow.
 - `.github/scripts/sync-releases.py` reads the latest stable Nuflow,
   Nufolio, and Nuframe releases and updates all version stats and installer links.
 - `.github/scripts/test_sync_releases.py` verifies synchronization behavior.
@@ -169,3 +169,13 @@ Nuframe project:
 - Report the GitHub Pages build status; do not claim deployment succeeded until
   the Pages workflow reports a completed build.
 - Report test results after editing HTML or the release synchronization scripts.
+
+
+## Nuflash beta card (2026-12-29)
+
+- Card 04 / Nuflash (developer renumbered 05) presents the beta honestly: no
+  public release yet, live espflash flashing of physical hardware pending.
+- Nuflash is deliberately NOT part of the atomic release sync and carries no
+  `data-project`/`data-project-version` markers; `check_page.py` asserts this.
+  Add it to the sync (script, check_page PROJECTS, download grid) only with
+  its first public release and settled asset naming.
