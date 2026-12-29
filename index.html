@@ -26,7 +26,7 @@
     {"@type":"SoftwareApplication","name":"Nuflow","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nuflow/releases/latest","url":"https://github.com/RustedNewfie/Nuflow"},
     {"@type":"SoftwareApplication","name":"Nufolio","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nufolio/releases/latest","url":"https://github.com/RustedNewfie/Nufolio"},
     {"@type":"SoftwareApplication","name":"Nuframe","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nuframe/releases/latest","url":"https://github.com/RustedNewfie/Nuframe"},
-    {"@type":"SoftwareApplication","name":"Nuflash","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","softwareVersion":"0.0.1-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"url":"https://github.com/RustedNewfie/Nuflash"}
+    {"@type":"SoftwareApplication","name":"Nuflash","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","softwareVersion":"0.0.1-beta","downloadUrl":"https://github.com/RustedNewfie/Nuflash/releases/tag/v0.0.1-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"url":"https://github.com/RustedNewfie/Nuflash"}
   ]}
   </script>
   <style>
@@ -539,17 +539,18 @@
               <div class="stat"><strong>MIT</strong><span data-i18n="license">License</span></div>
             </div>
           </aside>
+        </article>
         <div class="section-label project-section-label"><span data-i18n="nuflashProjectLabel">04 / Nuflash</span></div>
         <article class="project-card">
           <div class="project-copy">
             <p class="kicker" data-i18n="nuflashKicker">E-Ink reader firmware flasher for macOS, Windows, and Linux (beta)</p>
             <h2 id="nuflash-heading" class="project-title">Nuflash</h2>
             <p class="project-tagline" data-i18n="nuflashTitle">New firmware,<br>without the fear.</p>
-            <p data-i18n="nuflashBody">Nuflash is a desktop companion for ESP32 e-ink readers such as Xteink and Metalio: browse a catalog of 12 firmwares, plan the partition layout, and rehearse backup, flashing, and repair in a simulated flow. Beta note: live flashing of physical hardware is not available yet — the espflash transport is still in development.</p>
+            <p data-i18n="nuflashBody">Nuflash is a desktop companion for ESP32 e-ink readers such as Xteink and Metalio: browse a catalog of 12 firmwares, detect and identify a connected reader over espflash, back up its full flash, and write new firmware with guardrails. Beta note: v0.0.1-beta is published, but live hardware support is not yet verified on physical devices; full erase and partition repair are intentionally unavailable.</p>
             <div class="feature-grid">
               <div class="feature"><strong data-i18n="nuflashCatalog">12-firmware catalog</strong><span data-i18n="nuflashCatalogBody">CrossPoint, CrossInk, Papyrix, and more, with device matching.</span></div>
-              <div class="feature"><strong data-i18n="nuflashRepair">Backup &amp; repair planning</strong><span data-i18n="nuflashRepairBody">Full and partial backup and partition layout repair, rehearsed safely.</span></div>
-              <div class="feature"><strong data-i18n="nuflashBeta">Simulated first, honestly</strong><span data-i18n="nuflashBetaBody">Mock transport today; live espflash flashing is pending.</span></div>
+              <div class="feature"><strong data-i18n="nuflashRepair">Detect, identify &amp; back up</strong><span data-i18n="nuflashRepairBody">Read-only espflash connection: chip, flash size, MAC, partitions, full backup with SHA-256.</span></div>
+              <div class="feature"><strong data-i18n="nuflashBeta">Guarded flashing</strong><span data-i18n="nuflashBetaBody">Verified-backup proof required, verify-after-write read-back, no override.</span></div>
               <div class="feature"><strong data-i18n="nuflashThemes">E-Ink &amp; 44 languages</strong><span data-i18n="nuflashThemesBody">A familiar design, available in your language.</span></div>
             </div>
             <div class="hero-links">
@@ -568,9 +569,41 @@
               <p class="icon-subcaption" data-i18n="nuflashIconCaption">Paws on the lightning bolt.</p>
             </div>
             <div class="downloads" aria-labelledby="nuflash-downloads-heading">
-              <h2 class="downloads-heading" id="nuflash-downloads-heading" data-i18n="nuflashDownloads">Beta — no public release yet</h2>
-              <p data-i18n="nuflashBetaNote">Nuflash is in beta (v0.0.1-beta) and has no public release yet. Follow development on GitHub; downloads will appear here with the first release.</p>
+              <h2 class="downloads-heading" id="nuflash-downloads-heading" data-i18n="nuflashDownloads">Download beta</h2>
+              <h3 class="downloads-platform" data-i18n="downloadMacHeading">macOS</h3>
+              <div class="download-grid">
+                <a class="download-link" data-download="apple-silicon" href="https://github.com/RustedNewfie/Nuflash/releases/download/v0.0.1-beta/Nuflash-0.0.1-beta-apple-silicon.dmg" download>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadApple">Apple Silicon</span></strong><span class="download-meta">macOS (ARM64)</span>
+                </a>
+                <a class="download-link" data-download="intel" href="https://github.com/RustedNewfie/Nuflash/releases/download/v0.0.1-beta/Nuflash-0.0.1-beta-intel.dmg" download>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadIntel">Intel</span></strong><span class="download-meta">macOS (x86_64)</span>
+                </a>
+                <a class="download-link" data-download="universal" href="https://github.com/RustedNewfie/Nuflash/releases/download/v0.0.1-beta/Nuflash-0.0.1-beta-universal.dmg" download>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadUniversal">Universal</span></strong><span class="download-meta" data-i18n="downloadUniversalDetail">ARM64 + Intel</span>
+                </a>
+              </div>
+              <h3 class="downloads-platform" data-i18n="downloadWindowsHeading">Windows 10/11 (x64)</h3>
+              <div class="download-grid windows-download-grid">
+                <a class="download-link" data-download="windows-setup" href="https://github.com/RustedNewfie/Nuflash/releases/download/v0.0.1-beta/Nuflash-0.0.1-beta-windows-x64-setup.exe" download>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsSetup">Installer (.exe)</span></strong><span class="download-meta" data-i18n="downloadWindowsSetupDetail">Guided setup</span>
+                </a>
+                <a class="download-link" data-download="windows-portable" href="https://github.com/RustedNewfie/Nuflash/releases/download/v0.0.1-beta/Nuflash-0.0.1-beta-windows-x64-portable.zip" download>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadWindowsPortable">Portable (.zip)</span></strong><span class="download-meta" data-i18n="downloadWindowsPortableDetail">No installation required</span>
+                </a>
+              </div>
+              <h3 class="downloads-platform" data-i18n="downloadLinuxHeading">Linux (AppImage)</h3>
+              <div class="download-grid linux-download-grid">
+                <a class="download-link" data-download="linux-x86_64" href="https://github.com/RustedNewfie/Nuflash/releases/download/v0.0.1-beta/Nuflash-0.0.1-beta-linux-x86_64.AppImage" download>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxX64">x86_64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
+                </a>
+                <a class="download-link" data-download="linux-aarch64" href="https://github.com/RustedNewfie/Nuflash/releases/download/v0.0.1-beta/Nuflash-0.0.1-beta-linux-aarch64.AppImage" download>
+                  <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxArm">ARM64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
+                </a>
+              </div>
             </div>
+              <p data-i18n="nuflashBetaNote">Beta v0.0.1-beta: hardware support is implemented but not yet verified on physical devices. Back up first; erase and partition repair are unavailable.</p>
+            </div>
+            <p class="release-links"><plucked-underline><a class="pluck-link" href="https://github.com/RustedNewfie/Nuflash/releases/tag/v0.0.1-beta" target="_blank" rel="noreferrer" data-pluck><span data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline></p>
             <div class="stats">
               <div class="stat"><strong>0.0.1-beta</strong><span data-i18n="version">Version</span></div>
               <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
@@ -636,14 +669,14 @@
         nuframeMark: "Project mark", nuframeIconCaption: "Paws on a stack of comics.",
         nuframeDownloads: "Download",
         nuflashProjectLabel: "04 / Nuflash", nuflashKicker: "E-Ink reader firmware flasher for macOS, Windows, and Linux (beta)", nuflashTitle: "New firmware,<br>without the fear.",
-        nuflashBody: "Nuflash is a desktop companion for ESP32 e-ink readers such as Xteink and Metalio: browse a catalog of 12 firmwares, plan the partition layout, and rehearse backup, flashing, and repair in a simulated flow. Beta note: live flashing of physical hardware is not available yet — the espflash transport is still in development.",
+        nuflashBody: "Nuflash is a desktop companion for ESP32 e-ink readers such as Xteink and Metalio: browse a catalog of 12 firmwares, detect and identify a connected reader over espflash, back up its full flash, and write new firmware with guardrails. Beta note: v0.0.1-beta is published, but live hardware support is not yet verified on physical devices; full erase and partition repair are intentionally unavailable.",
         nuflashCatalog: "12-firmware catalog", nuflashCatalogBody: "CrossPoint, CrossInk, Papyrix, and more, with device matching.",
-        nuflashRepair: "Backup &amp; repair planning", nuflashRepairBody: "Full and partial backup and partition layout repair, rehearsed safely.",
-        nuflashBeta: "Simulated first, honestly", nuflashBetaBody: "Mock transport today; live espflash flashing is pending.",
+        nuflashRepair: "Detect, identify &amp; back up", nuflashRepairBody: "Read-only espflash connection: chip, flash size, MAC, partitions, full backup with SHA-256.",
+        nuflashBeta: "Guarded flashing", nuflashBetaBody: "Verified-backup proof required, verify-after-write read-back, no override.",
         nuflashThemes: "E-Ink &amp; 44 languages", nuflashThemesBody: "A familiar design, available in your language.",
         nuflashExplore: "Explore Nuflash", nuflashReadme: "Read the README", nuflashGuide: "User Guide",
         nuflashMark: "Project mark", nuflashIconCaption: "Paws on the lightning bolt.",
-        nuflashDownloads: "Beta — no public release yet", nuflashBetaNote: "Nuflash is in beta (v0.0.1-beta) and has no public release yet. Follow development on GitHub; downloads will appear here with the first release.",
+        nuflashDownloads: "Download beta", nuflashBetaNote: "Beta v0.0.1-beta: hardware support is implemented but not yet verified on physical devices. Back up first; erase and partition repair are unavailable.",
         developerLabel: "05 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow, Nufolio, Nuframe, and Nuflash are open-source desktop apps written in Rust.",
         contact: "Email", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
       },
@@ -679,14 +712,14 @@
         nuframeMark: "Znak projektu", nuframeIconCaption: "Łapy na stosie komiksów.",
         nuframeDownloads: "Pobierz",
         nuflashProjectLabel: "04 / Nuflash", nuflashKicker: "Narzędzie do wgrywania firmware czytników e-ink dla macOS, Windows i Linux (beta)", nuflashTitle: "Nowy firmware<br>bez strachu.",
-        nuflashBody: "Nuflash to aplikacja towarzysząca dla czytników e-ink na ESP32, takich jak Xteink i Metalio: przeglądaj katalog 12 firmware’ów, planuj układ partycji i przećwicz kopię zapasową, wgrywanie oraz naprawę w symulowanym przebiegu. Uwaga beta: wgrywanie na fizyczny sprzęt nie jest jeszcze dostępne — transport espflash jest wciąż w przygotowaniu.",
+        nuflashBody: "Nuflash to aplikacja towarzysząca dla czytników e-ink na ESP32, takich jak Xteink i Metalio: przeglądaj katalog 12 firmware’ów, wykrywaj i identyfikuj podłączony czytnik przez espflash, wykonuj pełną kopię flash i wgrywaj nowy firmware z zabezpieczeniami. Uwaga beta: wersja v0.0.1-beta jest opublikowana, ale obsługa sprzętu nie została jeszcze zweryfikowana na fizycznych urządzeniach; pełne kasowanie i naprawa partycji są celowo niedostępne.",
         nuflashCatalog: "Katalog 12 firmware’ów", nuflashCatalogBody: "CrossPoint, CrossInk, Papyrix i inne, z dopasowaniem do urządzenia.",
-        nuflashRepair: "Planowanie kopii i naprawy", nuflashRepairBody: "Pełna i częściowa kopia zapasowa oraz naprawa układu partycji, bezpiecznie przećwiczone.",
-        nuflashBeta: "Najpierw symulacja, uczciwie", nuflashBetaBody: "Dziś transport pozorowany; prawdziwe wgrywanie przez espflash w przygotowaniu.",
+        nuflashRepair: "Wykrywanie, identyfikacja i kopia", nuflashRepairBody: "Połączenie espflash tylko do odczytu: chip, rozmiar flash, MAC, partycje, pełna kopia z SHA-256.",
+        nuflashBeta: "Wgrywanie z zabezpieczeniami", nuflashBetaBody: "Wymagany zweryfikowany backup, weryfikacja po zapisie przez odczyt, bez obejścia.",
         nuflashThemes: "E-Ink i 44 języki", nuflashThemesBody: "Znany styl interfejsu dostępny w Twoim języku.",
         nuflashExplore: "Poznaj Nuflash", nuflashReadme: "Przeczytaj README", nuflashGuide: "Podręcznik użytkownika",
         nuflashMark: "Znak projektu", nuflashIconCaption: "Łapy na błyskawicy.",
-        nuflashDownloads: "Beta — brak publicznego wydania", nuflashBetaNote: "Nuflash jest w wersji beta (v0.0.1-beta) i nie ma jeszcze publicznego wydania. Śledź rozwój na GitHubie; linki do pobrania pojawią się tu wraz z pierwszym wydaniem.",
+        nuflashDownloads: "Pobierz betę", nuflashBetaNote: "Beta v0.0.1-beta: obsługa sprzętu jest zaimplementowana, ale niezweryfikowana na fizycznych urządzeniach. Najpierw wykonaj kopię; kasowanie i naprawa partycji są niedostępne.",
         developerLabel: "05 / Twórca", developerBio: "Niezależny twórca przydatnego i dopracowanego oprogramowania. Nuflow, Nufolio, Nuframe i Nuflash to otwarte aplikacje desktopowe napisane w Rust.",
         contact: "E-mail", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
       }
