@@ -14,9 +14,20 @@ DOWNLOAD_KEYS = {
     "windows-portable", "linux-x86_64", "linux-aarch64",
 }
 PROJECTS = {"nuflow": "Nuflow", "nufolio": "Nufolio", "nuframe": "Nuframe"}
-# Nuflash has no public release yet: its card must stay out of the atomic
-# release sync (no download/version markers) until the first release.
+# Nuflash is a published prerelease: its card carries manual download links
+# but must stay out of the atomic release sync (no sync markers) until its
+# first stable release, so the prerelease can never block sibling updates.
 BETA_PROJECTS = {"nuflash": "Nuflash"}
+BETA_VERSION = "0.0.1-beta"
+BETA_ASSETS = {
+    "apple-silicon": "apple-silicon.dmg",
+    "intel": "intel.dmg",
+    "universal": "universal.dmg",
+    "windows-setup": "windows-x64-setup.exe",
+    "windows-portable": "windows-x64-portable.zip",
+    "linux-x86_64": "linux-x86_64.AppImage",
+    "linux-aarch64": "linux-aarch64.AppImage",
+}
 
 
 def translations(html, lang):
@@ -74,8 +85,21 @@ def check(html):
             errors.append(f"Missing beta project card for {name}.")
         if f'data-project="{slug}"' in html or f'data-project-version="{slug}"' in html:
             errors.append(
-                f"{name} must not carry sync markers before its first release."
+                f"{name} must not carry sync markers before its first "
+                "stable release."
             )
+        if f"<strong>{BETA_VERSION}</strong>" not in html:
+            errors.append(f"Missing beta version stat for {name}.")
+        for key, suffix in BETA_ASSETS.items():
+            url = (
+                f"https://github.com/RustedNewfie/{name}/releases/download/"
+                f"v{BETA_VERSION}/{name}-{BETA_VERSION}-{suffix}"
+            )
+            marker = f'data-download="{key}" href="{url}"'
+            if html.count(marker) != 1:
+                errors.append(f"{name} beta {key} download link missing: {url}")
+    if html.count("<article") != html.count("</article>"):
+        errors.append("Unbalanced <article> tags: a project card is unclosed.")
     if re.search(r'(?:Download|Pobierz) · v\d', html):
         errors.append("Download heading must not repeat the version.")
 

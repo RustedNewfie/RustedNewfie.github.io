@@ -173,9 +173,16 @@ Nuframe project:
 
 ## Nuflash beta card (2026-12-29)
 
-- Card 04 / Nuflash (developer renumbered 05) presents the beta honestly: no
-  public release yet, live espflash flashing of physical hardware pending.
-- Nuflash is deliberately NOT part of the atomic release sync and carries no
-  `data-project`/`data-project-version` markers; `check_page.py` asserts this.
-  Add it to the sync (script, check_page PROJECTS, download grid) only with
-  its first public release and settled asset naming.
+- Card 04 / Nuflash (developer renumbered 05) presents the beta honestly:
+  v0.0.1-beta prerelease published 2026-12-29, real espflash
+  detect/identify/backup and guarded flashing implemented but not yet
+  verified on physical hardware; erase/repair unavailable.
+- Nuflash download links are manual (7 companion assets, `data-download`
+  only, so recommended-download highlighting works) and it is deliberately
+  NOT part of the atomic release sync: no `data-project`/
+  `data-project-version` markers; `check_page.py` asserts the exact beta
+  links and marker absence. Add it to the sync (script, check_page
+  PROJECTS) only with its first stable release.
+- The Nuframe card was missing its closing `</article>` when the Nuflash
+  card was added, nesting Nuflash inside Nuframe; fixed 2026-12-29 and
+  `check_page.py` now asserts balanced `<article>` tags.
