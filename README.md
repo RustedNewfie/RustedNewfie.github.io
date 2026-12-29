@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RustedNewfie/Nuflow"><b>Nuflow</b></a> · <a href="https://github.com/RustedNewfie/Nufolio"><b>Nufolio</b></a> · <a href="https://github.com/RustedNewfie/Nuframe"><b>Nuframe</b></a> · <a href="https://rustednewfie.github.io/">Website</a>
+  <a href="https://github.com/RustedNewfie/Nuflow"><b>Nuflow</b></a> · <a href="https://github.com/RustedNewfie/Nufolio"><b>Nufolio</b></a> · <a href="https://github.com/RustedNewfie/Nuframe"><b>Nuframe</b></a> · <a href="https://github.com/RustedNewfie/Nuflash"><b>Nuflash</b></a> · <a href="https://rustednewfie.github.io/">Website</a>
 </p>
 
 <p align="center">
@@ -15,10 +15,12 @@
 This repository contains the one-page portfolio published as a GitHub Pages site at
 <https://rustednewfie.github.io/>.
 
-The page presents three open-source tools for digital books and comics:
+The page presents four open-source tools for digital books, comics, and e-ink readers:
 [Nuflow](https://github.com/RustedNewfie/Nuflow), an EPUB optimizer,
-[Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor, and
-[Nuframe](https://github.com/RustedNewfie/Nuframe), a comic optimizer for CBZ, CBR, CB7 and CBT archives.
+[Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor,
+[Nuframe](https://github.com/RustedNewfie/Nuframe), a comic optimizer for CBZ, CBR, CB7 and CBT archives, and
+[Nuflash](https://github.com/RustedNewfie/Nuflash), an ESP32 e-ink reader firmware flasher in beta
+(no public release yet; live flashing of physical hardware is still in development).
 It provides direct downloads for currently published macOS, Windows, and Linux builds.
 
 ## Features
@@ -31,7 +33,7 @@ It provides direct downloads for currently published macOS, Windows, and Linux b
 - Direct macOS Apple Silicon, Intel, and Universal downloads
 - Windows x64 installer and portable downloads
 - Linux x86_64 and ARM64 AppImage downloads
-- Separate project cards, icons, repository links, and release downloads for Nuflow, Nufolio, and Nuframe
+- Separate project cards, icons, and repository links for Nuflow, Nufolio, Nuframe, and Nuflash (beta card without downloads until its first release); release downloads for the three released apps
 - Recommended download highlighted for the visitor's operating system
 - Per-card version, 44-languages and MIT stats, plus release-notes / SHA-256 links
 - Developer section with GitHub and email links
@@ -53,6 +55,7 @@ assets/
   icon_lineart_squircle.png / .webp
   nufolio-icon.png / .webp
   nuframe-icon.png / .webp
+  nuflash-icon.png / .webp
   og-image.png (1200x630 social preview)
 .github/
   scripts/
@@ -92,7 +95,7 @@ before committing):
 python3 .github/scripts/sync-releases.py
 ```
 
-The live sync script reads the latest stable Nuflow, Nufolio, and Nuframe releases and
+The live sync script reads the latest stable Nuflow, Nufolio, and Nuframe releases (Nuflash is deliberately excluded from the atomic sync until its first public release, so its beta state can never block sibling updates) and
 verifies that all seven supported assets exist for each project before
 changing `index.html`: Apple Silicon, Intel, Universal, Windows setup,
 Windows portable, and Linux x86_64 and ARM64 AppImages. Synchronization is
@@ -105,7 +108,7 @@ The `Sync release links` GitHub Actions workflow:
 - runs every six hours at minute 17 UTC (cron `17 */6 * * *`), serialized
   by a concurrency group so runs never overlap
 - can be run manually from Actions
-- reads the latest stable Nuflow, Nufolio, and Nuframe releases
+- reads the latest stable Nuflow, Nufolio, and Nuframe releases (Nuflash is deliberately excluded from the atomic sync until its first public release, so its beta state can never block sibling updates)
 - updates all version stats and download URLs in `index.html`
 - creates a commit (touching only `index.html`) only when the page changes
 - runs the Python regression tests before synchronization

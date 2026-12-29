@@ -14,6 +14,9 @@ DOWNLOAD_KEYS = {
     "windows-portable", "linux-x86_64", "linux-aarch64",
 }
 PROJECTS = {"nuflow": "Nuflow", "nufolio": "Nufolio", "nuframe": "Nuframe"}
+# Nuflash has no public release yet: its card must stay out of the atomic
+# release sync (no download/version markers) until the first release.
+BETA_PROJECTS = {"nuflash": "Nuflash"}
 
 
 def translations(html, lang):
@@ -66,6 +69,13 @@ def check(html):
             )
             if not url.startswith(expected):
                 errors.append(f"{name} {key} link out of sync: {url}")
+    for slug, name in BETA_PROJECTS.items():
+        if f'id="{slug}-heading"' not in html:
+            errors.append(f"Missing beta project card for {name}.")
+        if f'data-project="{slug}"' in html or f'data-project-version="{slug}"' in html:
+            errors.append(
+                f"{name} must not carry sync markers before its first release."
+            )
     if re.search(r'(?:Download|Pobierz) · v\d', html):
         errors.append("Download heading must not repeat the version.")
 

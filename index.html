@@ -4,28 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Nuflow, Nufolio and Nuframe — open-source tools for EPUBs and comics by RustedNewfie.">
-  <title>RustedNewfie — Nuflow, Nufolio &amp; Nuframe</title>
+  <meta name="description" content="Nuflow, Nufolio, Nuframe and Nuflash — open-source tools for EPUBs, comics and e-ink readers by RustedNewfie.">
+  <title>RustedNewfie — Nuflow, Nufolio, Nuframe &amp; Nuflash</title>
   <link rel="canonical" href="https://rustednewfie.github.io/">
   <link rel="icon" type="image/png" href="./assets/icon_lineart_squircle.png">
   <link rel="apple-touch-icon" href="./assets/icon_lineart_squircle.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RustedNewfie">
-  <meta property="og:title" content="RustedNewfie — Nuflow, Nufolio &amp; Nuframe">
-  <meta property="og:description" content="Nuflow, Nufolio and Nuframe — open-source tools for EPUBs and comics by RustedNewfie.">
+  <meta property="og:title" content="RustedNewfie — Nuflow, Nufolio, Nuframe &amp; Nuflash">
+  <meta property="og:description" content="Nuflow, Nufolio, Nuframe and Nuflash — open-source tools for EPUBs, comics and e-ink readers by RustedNewfie.">
   <meta property="og:url" content="https://rustednewfie.github.io/">
   <meta property="og:image" content="https://rustednewfie.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RustedNewfie — Nuflow, Nufolio &amp; Nuframe">
-  <meta name="twitter:description" content="Nuflow, Nufolio and Nuframe — open-source tools for EPUBs and comics by RustedNewfie.">
+  <meta name="twitter:title" content="RustedNewfie — Nuflow, Nufolio, Nuframe &amp; Nuflash">
+  <meta name="twitter:description" content="Nuflow, Nufolio, Nuframe and Nuflash — open-source tools for EPUBs, comics and e-ink readers by RustedNewfie.">
   <meta name="twitter:image" content="https://rustednewfie.github.io/assets/og-image.png">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"SoftwareApplication","name":"Nuflow","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nuflow/releases/latest","url":"https://github.com/RustedNewfie/Nuflow"},
     {"@type":"SoftwareApplication","name":"Nufolio","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nufolio/releases/latest","url":"https://github.com/RustedNewfie/Nufolio"},
-    {"@type":"SoftwareApplication","name":"Nuframe","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nuframe/releases/latest","url":"https://github.com/RustedNewfie/Nuframe"}
+    {"@type":"SoftwareApplication","name":"Nuframe","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"downloadUrl":"https://github.com/RustedNewfie/Nuframe/releases/latest","url":"https://github.com/RustedNewfie/Nuframe"},
+    {"@type":"SoftwareApplication","name":"Nuflash","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","softwareVersion":"0.0.1-beta","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"RustedNewfie","url":"https://github.com/RustedNewfie"},"url":"https://github.com/RustedNewfie/Nuflash"}
   ]}
   </script>
   <style>
@@ -538,14 +539,52 @@
               <div class="stat"><strong>MIT</strong><span data-i18n="license">License</span></div>
             </div>
           </aside>
+        <div class="section-label project-section-label"><span data-i18n="nuflashProjectLabel">04 / Nuflash</span></div>
+        <article class="project-card">
+          <div class="project-copy">
+            <p class="kicker" data-i18n="nuflashKicker">E-Ink reader firmware flasher for macOS, Windows, and Linux (beta)</p>
+            <h2 id="nuflash-heading" class="project-title">Nuflash</h2>
+            <p class="project-tagline" data-i18n="nuflashTitle">New firmware,<br>without the fear.</p>
+            <p data-i18n="nuflashBody">Nuflash is a desktop companion for ESP32 e-ink readers such as Xteink and Metalio: browse a catalog of 12 firmwares, plan the partition layout, and rehearse backup, flashing, and repair in a simulated flow. Beta note: live flashing of physical hardware is not available yet — the espflash transport is still in development.</p>
+            <div class="feature-grid">
+              <div class="feature"><strong data-i18n="nuflashCatalog">12-firmware catalog</strong><span data-i18n="nuflashCatalogBody">CrossPoint, CrossInk, Papyrix, and more, with device matching.</span></div>
+              <div class="feature"><strong data-i18n="nuflashRepair">Backup &amp; repair planning</strong><span data-i18n="nuflashRepairBody">Full and partial backup and partition layout repair, rehearsed safely.</span></div>
+              <div class="feature"><strong data-i18n="nuflashBeta">Simulated first, honestly</strong><span data-i18n="nuflashBetaBody">Mock transport today; live espflash flashing is pending.</span></div>
+              <div class="feature"><strong data-i18n="nuflashThemes">E-Ink &amp; 44 languages</strong><span data-i18n="nuflashThemesBody">A familiar design, available in your language.</span></div>
+            </div>
+            <div class="hero-links">
+              <a class="button-link" href="https://github.com/RustedNewfie/Nuflash" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                <span data-i18n="nuflashExplore">Explore Nuflash</span>
+              </a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflash#readme" target="_blank" rel="noreferrer"><span data-i18n="nuflashReadme">Read the README</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
+              <a class="button-link secondary" href="https://github.com/RustedNewfie/Nuflash/blob/main/USER_GUIDE.md" target="_blank" rel="noreferrer"><span data-i18n="nuflashGuide">User Guide</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg></a>
+            </div>
+          </div>
+          <aside class="project-aside" aria-label="Nuflash project details" data-i18n-aria="ariaNuflashDetails">
+            <div class="aside-top"><span data-i18n="nuflashMark">Project mark</span><span>NU 04</span></div>
+            <div>
+              <div class="app-icon"><picture><source type="image/webp" srcset="./assets/nuflash-icon.webp"><img src="./assets/nuflash-icon.png" alt="Nuflash Newfoundland dog holding a lightning bolt icon" width="512" height="512" loading="lazy"></picture></div>
+              <p class="icon-subcaption" data-i18n="nuflashIconCaption">Paws on the lightning bolt.</p>
+            </div>
+            <div class="downloads" aria-labelledby="nuflash-downloads-heading">
+              <h2 class="downloads-heading" id="nuflash-downloads-heading" data-i18n="nuflashDownloads">Beta — no public release yet</h2>
+              <p data-i18n="nuflashBetaNote">Nuflash is in beta (v0.0.1-beta) and has no public release yet. Follow development on GitHub; downloads will appear here with the first release.</p>
+            </div>
+            <div class="stats">
+              <div class="stat"><strong>0.0.1-beta</strong><span data-i18n="version">Version</span></div>
+              <div class="stat"><strong>44</strong><span data-i18n="languages">Languages</span></div>
+              <div class="stat"><strong>MIT</strong><span data-i18n="license">License</span></div>
+            </div>
+          </aside>
         </article>
       </section>
 
       <section class="dev-section" aria-labelledby="developer-heading">
         <div>
-          <p class="kicker" data-i18n="developerLabel">04 / The developer</p>
+          <p class="kicker" data-i18n="developerLabel">05 / The developer</p>
           <h2 id="developer-heading"><span class="dev-name">RustedNewfie</span></h2>
-          <p data-i18n="developerBio">Independent maker building useful, carefully crafted software. Nuflow, Nufolio, and Nuframe are open-source desktop apps written in Rust.</p>
+          <p data-i18n="developerBio">Independent maker building useful, carefully crafted software. Nuflow, Nufolio, Nuframe, and Nuflash are open-source desktop apps written in Rust.</p>
         </div>
         <nav class="dev-links" aria-label="Developer links" data-i18n-aria="ariaDeveloperLinks">
           <plucked-underline><a class="pluck-link" href="https://github.com/RustedNewfie" target="_blank" rel="noreferrer" data-pluck><span>GitHub</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline>
@@ -566,7 +605,7 @@
   <script>
     const translations = {
       en: {
-        skipLink: "Skip to content", ariaDisplaySettings: "Display settings", ariaNuflowDetails: "Nuflow project details", ariaNufolioDetails: "Nufolio project details", ariaNuframeDetails: "Nuframe project details", ariaDeveloperLinks: "Developer links", releaseNotes: "Release notes &amp; SHA-256 checksums", analyticsNote: "Anonymous visit statistics via GoatCounter.", recommended: "Recommended", themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "Independent open-source projects",
+        skipLink: "Skip to content", ariaDisplaySettings: "Display settings", ariaNuflowDetails: "Nuflow project details", ariaNufolioDetails: "Nufolio project details", ariaNuframeDetails: "Nuframe project details", ariaNuflashDetails: "Nuflash project details", ariaDeveloperLinks: "Developer links", releaseNotes: "Release notes &amp; SHA-256 checksums", analyticsNote: "Anonymous visit statistics via GoatCounter.", recommended: "Recommended", themeLabel: "Theme", themeEink: "E‑Ink", themeColor: "Color", heroKicker: "Independent open-source projects",
         tagline: "Independent software for better digital books.", viewProject: "Explore the project", readme: "Read the README", userGuide: "User Guide",
         downloadsHeading: "Download", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 (x64)", downloadLinuxHeading: "Linux (AppImage)",
         downloadApple: "Apple Silicon", downloadIntel: "Intel", downloadUniversal: "Universal", downloadUniversalDetail: "ARM64 + Intel",
@@ -596,11 +635,20 @@
         nuframeExplore: "Explore Nuframe", nuframeReadme: "Read the README", nuframeGuide: "User Guide",
         nuframeMark: "Project mark", nuframeIconCaption: "Paws on a stack of comics.",
         nuframeDownloads: "Download",
-        developerLabel: "04 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow, Nufolio, and Nuframe are open-source desktop apps written in Rust.",
+        nuflashProjectLabel: "04 / Nuflash", nuflashKicker: "E-Ink reader firmware flasher for macOS, Windows, and Linux (beta)", nuflashTitle: "New firmware,<br>without the fear.",
+        nuflashBody: "Nuflash is a desktop companion for ESP32 e-ink readers such as Xteink and Metalio: browse a catalog of 12 firmwares, plan the partition layout, and rehearse backup, flashing, and repair in a simulated flow. Beta note: live flashing of physical hardware is not available yet — the espflash transport is still in development.",
+        nuflashCatalog: "12-firmware catalog", nuflashCatalogBody: "CrossPoint, CrossInk, Papyrix, and more, with device matching.",
+        nuflashRepair: "Backup &amp; repair planning", nuflashRepairBody: "Full and partial backup and partition layout repair, rehearsed safely.",
+        nuflashBeta: "Simulated first, honestly", nuflashBetaBody: "Mock transport today; live espflash flashing is pending.",
+        nuflashThemes: "E-Ink &amp; 44 languages", nuflashThemesBody: "A familiar design, available in your language.",
+        nuflashExplore: "Explore Nuflash", nuflashReadme: "Read the README", nuflashGuide: "User Guide",
+        nuflashMark: "Project mark", nuflashIconCaption: "Paws on the lightning bolt.",
+        nuflashDownloads: "Beta — no public release yet", nuflashBetaNote: "Nuflash is in beta (v0.0.1-beta) and has no public release yet. Follow development on GitHub; downloads will appear here with the first release.",
+        developerLabel: "05 / The developer", developerBio: "Independent maker building useful, carefully crafted software. Nuflow, Nufolio, Nuframe, and Nuflash are open-source desktop apps written in Rust.",
         contact: "Email", footerLeft: "Made with care for the books you carry.", footerRight: "Open source, always."
       },
       pl: {
-        skipLink: "Przejdź do treści", ariaDisplaySettings: "Ustawienia wyświetlania", ariaNuflowDetails: "Szczegóły projektu Nuflow", ariaNufolioDetails: "Szczegóły projektu Nufolio", ariaNuframeDetails: "Szczegóły projektu Nuframe", ariaDeveloperLinks: "Linki twórcy", releaseNotes: "Informacje o wydaniu i sumy SHA-256", analyticsNote: "Anonimowe statystyki odwiedzin przez GoatCounter.", recommended: "Polecane", themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależne projekty open source",
+        skipLink: "Przejdź do treści", ariaDisplaySettings: "Ustawienia wyświetlania", ariaNuflowDetails: "Szczegóły projektu Nuflow", ariaNufolioDetails: "Szczegóły projektu Nufolio", ariaNuframeDetails: "Szczegóły projektu Nuframe", ariaNuflashDetails: "Szczegóły projektu Nuflash", ariaDeveloperLinks: "Linki twórcy", releaseNotes: "Informacje o wydaniu i sumy SHA-256", analyticsNote: "Anonimowe statystyki odwiedzin przez GoatCounter.", recommended: "Polecane", themeLabel: "Motyw", themeEink: "E‑Ink", themeColor: "Kolor", heroKicker: "Niezależne projekty open source",
         tagline: "Niezależne oprogramowanie dla lepszych książek cyfrowych.", viewProject: "Poznaj projekt", readme: "Przeczytaj README", userGuide: "Podręcznik użytkownika",
         downloadsHeading: "Pobierz", downloadMacHeading: "macOS", downloadWindowsHeading: "Windows 10/11 (x64)", downloadLinuxHeading: "Linux (AppImage)",
         downloadApple: "Apple Silicon", downloadIntel: "Intel", downloadUniversal: "Universal", downloadUniversalDetail: "ARM64 + Intel",
@@ -630,7 +678,16 @@
         nuframeExplore: "Poznaj Nuframe", nuframeReadme: "Przeczytaj README", nuframeGuide: "Podręcznik użytkownika",
         nuframeMark: "Znak projektu", nuframeIconCaption: "Łapy na stosie komiksów.",
         nuframeDownloads: "Pobierz",
-        developerLabel: "04 / Twórca", developerBio: "Niezależny twórca przydatnego i dopracowanego oprogramowania. Nuflow, Nufolio i Nuframe to otwarte aplikacje desktopowe napisane w Rust.",
+        nuflashProjectLabel: "04 / Nuflash", nuflashKicker: "Narzędzie do wgrywania firmware czytników e-ink dla macOS, Windows i Linux (beta)", nuflashTitle: "Nowy firmware<br>bez strachu.",
+        nuflashBody: "Nuflash to aplikacja towarzysząca dla czytników e-ink na ESP32, takich jak Xteink i Metalio: przeglądaj katalog 12 firmware’ów, planuj układ partycji i przećwicz kopię zapasową, wgrywanie oraz naprawę w symulowanym przebiegu. Uwaga beta: wgrywanie na fizyczny sprzęt nie jest jeszcze dostępne — transport espflash jest wciąż w przygotowaniu.",
+        nuflashCatalog: "Katalog 12 firmware’ów", nuflashCatalogBody: "CrossPoint, CrossInk, Papyrix i inne, z dopasowaniem do urządzenia.",
+        nuflashRepair: "Planowanie kopii i naprawy", nuflashRepairBody: "Pełna i częściowa kopia zapasowa oraz naprawa układu partycji, bezpiecznie przećwiczone.",
+        nuflashBeta: "Najpierw symulacja, uczciwie", nuflashBetaBody: "Dziś transport pozorowany; prawdziwe wgrywanie przez espflash w przygotowaniu.",
+        nuflashThemes: "E-Ink i 44 języki", nuflashThemesBody: "Znany styl interfejsu dostępny w Twoim języku.",
+        nuflashExplore: "Poznaj Nuflash", nuflashReadme: "Przeczytaj README", nuflashGuide: "Podręcznik użytkownika",
+        nuflashMark: "Znak projektu", nuflashIconCaption: "Łapy na błyskawicy.",
+        nuflashDownloads: "Beta — brak publicznego wydania", nuflashBetaNote: "Nuflash jest w wersji beta (v0.0.1-beta) i nie ma jeszcze publicznego wydania. Śledź rozwój na GitHubie; linki do pobrania pojawią się tu wraz z pierwszym wydaniem.",
+        developerLabel: "05 / Twórca", developerBio: "Niezależny twórca przydatnego i dopracowanego oprogramowania. Nuflow, Nufolio, Nuframe i Nuflash to otwarte aplikacje desktopowe napisane w Rust.",
         contact: "E-mail", footerLeft: "Stworzone z myślą o książkach, które zabierasz ze sobą.", footerRight: "Zawsze open source."
       }
     };
