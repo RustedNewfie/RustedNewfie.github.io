@@ -185,4 +185,10 @@ Nuframe project:
   PROJECTS) only with its first stable release.
 - The Nuframe card was missing its closing `</article>` when the Nuflash
   card was added, nesting Nuflash inside Nuframe; fixed 2026-12-29 and
-  `check_page.py` now asserts balanced `<article>` tags.
+  `check_page.py` now asserts balanced `<article>` tags. A stray extra
+  `</div>` after the Nuflash beta note then closed its `<aside>` early,
+  reflowing stats/release links outside the card (screenshot 2026-12-29
+  22:47); the beta note now lives inside the downloads box
+  (`.downloads-note`, the one allowed extra node) and `check_page.py`
+  asserts full tag balance plus identical project-card structure
+  signatures, so stats/release links must stay inside the aside.

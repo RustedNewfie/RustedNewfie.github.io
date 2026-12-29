@@ -2,6 +2,7 @@
 """Static checks for index.html: i18n parity, fallback, download markers, meta."""
 
 import re
+from html.parser import HTMLParser
 import shutil
 import subprocess
 import sys
@@ -39,8 +40,86 @@ def translations(html, lang):
     return dict(re.findall(r'(\w+): "((?:[^"\\]|\\.)*)"', block.group(1)))
 
 
+class StructureParser(HTMLParser):
+    """Tag-balance and project-card structure signatures.
+
+    A stray closing tag (e.g. an extra </div> closing a card's <aside>
+    early) leaves <article> counts balanced while the browser reflows
+    stats/release links outside the card, so balance alone is not enough:
+    every project card must share the sibling structure, with stats and
+    release links inside the aside. The only allowed extra node is the
+    beta downloads note inside the downloads box.
+    """
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
+            "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.errors = []
+        self.cards = []
+        self.card = None
+
+    def handle_starttag(self, tag, attrs):
+        cls = dict(attrs).get("class", "")
+        if tag == "article" and "project-card" in cls.split():
+            self.card = []
+            self.cards.append(self.card)
+        if self.card is not None:
+            self.card.append((len(self.stack), tag, cls))
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        if self.card is not None:
+            self.card.append((len(self.stack), tag, dict(attrs).get("class", "")))
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            return
+        if self.stack and self.stack[-1] == tag:
+            self.stack.pop()
+        elif tag in self.stack:
+            self.errors.append(
+                f"Mismatched </{tag}>: open elements are {self.stack[-3:]}."
+            )
+            while self.stack and self.stack[-1] != tag:
+                self.stack.pop()
+            if self.stack:
+                self.stack.pop()
+        else:
+            self.errors.append(f"Stray closing </{tag}> with no open element.")
+        if tag == "article":
+            self.card = None
+
+
+def check_structure(html):
+    parser = StructureParser()
+    parser.feed(html)
+    parser.close()
+    errors = list(parser.errors)
+    if parser.stack:
+        errors.append(f"Unclosed elements at end of page: {parser.stack}.")
+    signatures = []
+    for card in parser.cards:
+        base = card[0][0]
+        signatures.append([
+            (depth - base, tag, cls) for depth, tag, cls in card
+            if cls != "downloads-note"
+        ])
+    if len(signatures) != 4:
+        errors.append(f"Expected 4 project cards, found {len(signatures)}.")
+    elif any(sig != signatures[0] for sig in signatures[1:]):
+        errors.append(
+            "Project card structure differs from the first card: "
+            "stats/release links must stay inside the card aside."
+        )
+    return errors
+
+
 def check(html):
-    errors = []
+    errors = check_structure(html)
     en, pl = translations(html, "en"), translations(html, "pl")
     if set(en) != set(pl):
         errors.append(

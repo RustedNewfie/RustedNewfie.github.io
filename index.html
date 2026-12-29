@@ -302,6 +302,7 @@
       .download-link.recommended:hover::after { color: var(--accent-ink); }
     }
     .release-links { margin: 4px 0 0; align-self: flex-start; text-align: left; }
+    .downloads-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; text-align: left; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
       .swap-layer { transform: none !important; }
@@ -600,8 +601,7 @@
                   <strong><svg class="dl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg><span data-i18n="downloadLinuxArm">ARM64</span></strong><span class="download-meta" data-i18n="downloadLinuxAppImage">AppImage, Ubuntu 22.04+</span>
                 </a>
               </div>
-            </div>
-              <p data-i18n="nuflashBetaNote">Beta v0.0.1-beta: hardware support is implemented but not yet verified on physical devices. Back up first; erase and partition repair are unavailable.</p>
+              <p class="downloads-note" data-i18n="nuflashBetaNote">Beta v0.0.1-beta: hardware support is implemented but not yet verified on physical devices. Back up first; erase and partition repair are unavailable.</p>
             </div>
             <p class="release-links"><plucked-underline><a class="pluck-link" href="https://github.com/RustedNewfie/Nuflash/releases/tag/v0.0.1-beta" target="_blank" rel="noreferrer" data-pluck><span data-i18n="releaseNotes">Release notes &amp; SHA-256 checksums</span><svg class="morph-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="morph-chevron" d="M10 7L15 12L10 17"/><path class="morph-stem" d="M7 12H15"/></svg><svg class="pluck-string" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q50 16 100 6"/></svg></a></plucked-underline></p>
             <div class="stats">
