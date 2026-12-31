@@ -44,6 +44,12 @@ frontend build, or server-side runtime.
 - Keep all three project cards and their bilingual descriptions, the
   developer section (GitHub and email links), and every external repository
   link intact; versions and assets reflect the latest published releases.
+- Each card recommends macOS installation via Homebrew
+  (`brew install --cask rustednewfie/tap/<slug>`, no Gatekeeper prompt,
+  EN/PL `homebrewRecommended`/`homebrewDmgAlternative`) above the macOS
+  DMG links, which stay as the alternative; the block structure is
+  identical on all four cards and `check_page.py` asserts each command
+  appears exactly once.
 - Keep download links as direct assets from each project's
   `RustedNewfie/<Project>/releases/download` path, with all seven download
   keys synchronized per project: Apple Silicon, Intel, Universal, Windows
@@ -174,7 +180,7 @@ Nuframe project:
 ## Nuflash beta card (2026-12-29)
 
 - Card 04 / Nuflash (developer renumbered 05) presents the beta honestly:
-  v0.0.1-beta prerelease published 2026-12-29, real espflash
+  v0.0.2-beta prerelease published 2026-12-30, real espflash
   detect/identify/backup and guarded flashing implemented but not yet
   verified on physical hardware; erase/repair unavailable.
 - Nuflash download links are manual (7 companion assets, `data-download`
