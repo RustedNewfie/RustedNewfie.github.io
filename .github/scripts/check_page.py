@@ -19,7 +19,7 @@ PROJECTS = {"nuflow": "Nuflow", "nufolio": "Nufolio", "nuframe": "Nuframe"}
 # but must stay out of the atomic release sync (no sync markers) until its
 # first stable release, so the prerelease can never block sibling updates.
 BETA_PROJECTS = {"nuflash": "Nuflash"}
-BETA_VERSION = "0.0.1-beta"
+BETA_VERSION = "0.0.2-beta"
 BETA_ASSETS = {
     "apple-silicon": "apple-silicon.dmg",
     "intel": "intel.dmg",
@@ -177,6 +177,12 @@ def check(html):
             marker = f'data-download="{key}" href="{url}"'
             if html.count(marker) != 1:
                 errors.append(f"{name} beta {key} download link missing: {url}")
+    for slug in list(PROJECTS) + list(BETA_PROJECTS):
+        command = f"brew install --cask rustednewfie/tap/{slug}"
+        if html.count(command) != 1:
+            errors.append(f"Homebrew command missing or duplicated: {command}")
+    if html.count('data-i18n="homebrewRecommended"') != 4:
+        errors.append("Homebrew recommendation must appear on all four cards.")
     if html.count("<article") != html.count("</article>"):
         errors.append("Unbalanced <article> tags: a project card is unclosed.")
     if re.search(r'(?:Download|Pobierz) · v\d', html):
