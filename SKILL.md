@@ -180,7 +180,7 @@ Nuframe project:
 ## Nuflash beta card (2026-12-29)
 
 - Card 04 / Nuflash (developer renumbered 05) presents the beta honestly:
-  v0.0.2-beta prerelease published 2026-12-30, real espflash
+  v0.0.3-beta prerelease published 2027-01-02, real espflash
   detect/identify/backup and guarded flashing implemented but not yet
   verified on physical hardware; erase/repair unavailable.
 - Nuflash download links are manual (7 companion assets, `data-download`

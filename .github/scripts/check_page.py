@@ -19,7 +19,7 @@ PROJECTS = {"nuflow": "Nuflow", "nufolio": "Nufolio", "nuframe": "Nuframe"}
 # but must stay out of the atomic release sync (no sync markers) until its
 # first stable release, so the prerelease can never block sibling updates.
 BETA_PROJECTS = {"nuflash": "Nuflash"}
-BETA_VERSION = "0.0.2-beta"
+BETA_VERSION = "0.0.3-beta"
 BETA_ASSETS = {
     "apple-silicon": "apple-silicon.dmg",
     "intel": "intel.dmg",

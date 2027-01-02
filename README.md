@@ -20,7 +20,7 @@ The page presents four open-source tools for digital books, comics, and e-ink re
 [Nufolio](https://github.com/RustedNewfie/Nufolio), an EPUB metadata and cover editor,
 [Nuframe](https://github.com/RustedNewfie/Nuframe), a comic optimizer for CBZ, CBR, CB7 and CBT archives, and
 [Nuflash](https://github.com/RustedNewfie/Nuflash), an ESP32 e-ink reader firmware flasher in beta
-(v0.0.2-beta prerelease published; real espflash detect/identify/backup and guarded flashing implemented, not yet verified on physical hardware).
+(v0.0.3-beta prerelease published; real espflash detect/identify/backup and guarded flashing implemented, not yet verified on physical hardware).
 It provides direct downloads for currently published macOS, Windows, and Linux builds.
 On macOS, installation via Homebrew from the `rustednewfie/tap` tap is recommended
 (no Gatekeeper prompt), with DMG downloads as the alternative.
@@ -36,7 +36,7 @@ On macOS, installation via Homebrew from the `rustednewfie/tap` tap is recommend
 - Direct macOS Apple Silicon, Intel, and Universal downloads
 - Windows x64 installer and portable downloads
 - Linux x86_64 and ARM64 AppImage downloads
-- Separate project cards, icons, and repository links for Nuflow, Nufolio, Nuframe, and Nuflash (beta card with manual v0.0.2-beta prerelease downloads); release downloads for all four apps
+- Separate project cards, icons, and repository links for Nuflow, Nufolio, Nuframe, and Nuflash (beta card with manual v0.0.3-beta prerelease downloads); release downloads for all four apps
 - Recommended download highlighted for the visitor's operating system
 - Per-card version, 44-languages and MIT stats, plus release-notes / SHA-256 links
 - Developer section with GitHub and email links
